@@ -44,13 +44,55 @@ body.light{--bg:#f4f3f6;--panel:#fff;--panel2:#eee;--text:#17151a;--muted:#68636
 @media(max-width:700px){.config-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#09090df2;border-top:1px solid #302d36;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.bottom-nav a{display:grid;justify-items:center;gap:2px;color:#f05a68;font-size:19px;font-weight:800}.bottom-nav small{font-size:9px;color:#ddd}footer{padding-bottom:85px}}
 body.light .config-filters input,body.light .config-filters select,body.light form select{background:#fff;color:#222;border-color:#ddd}body.light .config-card,body.light .notification-item{background:#f8f7f9;border-color:#ddd}
 
+
+/* NARU app-style configuration interface inspired by the supplied video. */
+:root{--red:#ef2638;--red2:#b91527}
+body{background:#08080b;padding-bottom:84px}
+.topbar{height:68px;padding:0 max(14px,calc((100vw - 980px)/2));background:#09090df5;border-bottom:1px solid #2d2027}
+.brand-mark{border-radius:13px;background:#1c1015;border:1px solid #71313a;color:#ff6b78;font-size:15px;font-weight:950}
+.brand-name{font-size:14px}.brand-sub{font-size:8px;letter-spacing:1.5px}
+.wrap{max-width:920px;padding:0 14px}
+#home>.hero,#home>.stats{display:none!important}
+#files{display:block!important;padding-top:18px}
+#files>.section-head{display:none}
+.app-library-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0 15px}
+.app-library-head h1{font-size:clamp(23px,5vw,31px);letter-spacing:-.7px;margin:4px 0 2px}
+.app-eyebrow{font-size:9px;font-weight:900;letter-spacing:1.7px;color:#ff6877}
+.app-library-head .muted{font-size:12px;margin:0}
+.change-country{font-size:11px;padding:9px 11px;white-space:nowrap;border-color:#6b3039;color:#ff8791}
+.category-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 13px;scrollbar-width:none}
+.category-strip::-webkit-scrollbar{display:none}
+.category-pill{flex:0 0 auto;border:1px solid #383039;background:#151219;color:#d8d2d8;border-radius:20px;padding:8px 13px;font-size:11px;font-weight:800}
+.category-pill.active{background:#3a141d;border-color:#a33a49;color:#fff}
+.library-stats{display:flex;align-items:center;gap:15px;padding:0 0 13px;color:#9f98a1;font-size:11px}
+.library-stats b{color:#f6f1f4;font-size:13px}.library-stats button{margin-left:auto;padding:7px 10px;font-size:10px}
+#files>.panel{padding:13px;background:#101016;border-color:#292630;border-radius:16px}
+.library-search{display:flex;align-items:center;gap:10px;background:#08080d;border:1px solid #39323d;border-radius:12px;padding:0 12px;margin-bottom:12px}
+.library-search span{font-size:22px;color:#ff6676}.library-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px 0;margin:0}
+.config-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.config-filters label{font-size:10px;color:#aaa2ac}.config-filters select{font-size:11px;padding:9px 8px;background:#17141b;border-color:#39323d;border-radius:10px}
+.configs-heading{margin:12px 0 10px}.configs-heading h2{font-size:16px;margin:0}.configs-heading .muted{font-size:11px;margin:2px 0 0}
+.file-list{grid-template-columns:1fr;gap:9px}
+.config-card{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:#17151d;border:1px solid #36303a;border-radius:14px;padding:13px}
+.config-card b,.config-card-title{font-size:13px}.config-meta{margin:7px 0 5px}.config-chip{background:#24131a;border-color:#5a2b35;color:#f2b8c0;font-size:9px}
+.config-detail{font-size:10px}.file-actions{display:grid;gap:6px}.file-actions button{font-size:10px;padding:8px 10px;min-width:76px}
+.notification-item{background:#17151d;border-color:#36303a}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#09090df5;border-top:1px solid #342a34;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+.bottom-nav a{display:grid;justify-items:center;gap:2px;color:#f05a68;font-size:20px;font-weight:800;min-width:58px}.bottom-nav small{font-size:9px;color:#d6cfd6}.bottom-nav a:focus,.bottom-nav a:active,.bottom-nav a.active{color:#fff}.bottom-nav a.active small{color:#ff8490}
+footer{padding-bottom:100px}
+.config-modal{max-height:85vh;overflow:auto}.config-modal-meta{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.config-modal-meta span{background:#26151b;border:1px solid #61303a;border-radius:20px;padding:6px 9px;font-size:10px;color:#ffd5da}
+body.light .category-pill,body.light .library-search,body.light #files>.panel,body.light .config-card{background:#fff;color:#222;border-color:#ddd}
+body.light .library-search input{color:#222}body.light .library-stats b{color:#222}
+@media(min-width:760px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(540px,80vw);border:1px solid #342a34;border-bottom:0;border-radius:17px 17px 0 0}.wrap{padding:0 20px}}
+@media(max-width:560px){.config-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.app-library-head h1{font-size:24px}.config-card{grid-template-columns:minmax(0,1fr)}.file-actions{display:flex}.file-actions button{flex:1}.library-stats{gap:9px}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#home" aria-label="Naru Higure File Hub home"><span class="brand-mark">🚀</span><span><span class="brand-name">NARU <em>VPN FILE HUB</em></span><span class="brand-sub">HUB • NETWORK</span></span></a>
+  <a class="brand" href="#home" aria-label="Naru Higure File Hub home"><span class="brand-mark">NH</span><span><span class="brand-name">VPN <em>CONFIGS</em></span><span class="brand-sub">NARU HIGURE FILE HUB</span></span></a>
   <div class="header-actions">
-    <button class="icon-btn theme-head" id="themeHead" aria-label="Change theme"><span class="theme-dots"><i class="dot red"></i><i class="dot black"></i><i class="dot white"></i></span></button>
+    <a class="icon-btn" href="#notifications" aria-label="Notifications">♧</a>
     <button class="primary signin" id="openSignin">Sign in</button>
     <button class="icon-btn" id="openMenu" aria-label="Open menu">☰</button>
   </div>
@@ -75,16 +117,24 @@ body.light .config-filters input,body.light .config-filters select,body.light fo
   </section>
 
   <section class="section" id="files">
-    <div class="section-head"><div><h2>VPN Files</h2><p class="muted">Browse approved community configuration files.</p></div><span class="eyebrow">PUBLIC LIBRARY</span></div>
-    <div class="quick-grid" style="margin-bottom:14px"><div class="quick-card"><strong id="total-views">0</strong><p>Total file views</p></div><div class="quick-card"><strong id="total-downloads">0</strong><p>Total downloads</p></div></div>
+    <div class="app-library-head"><div><div class="app-eyebrow">NARU VPN LIBRARY</div><h1>Popular configurations</h1><p class="muted" id="popular-country-label">Popular configurations in Zimbabwe</p></div><button class="outline change-country" id="change-country" type="button">Change country</button></div>
+    <div class="category-strip" aria-label="Quick application filters">
+      <button class="category-pill active" data-app="All applications" type="button">All</button>
+      <button class="category-pill" data-app="HA Tunnel" type="button">HA Tunnel</button>
+      <button class="category-pill" data-app="HTTP Custom" type="button">HTTP Custom</button>
+      <button class="category-pill" data-app="V2Box" type="button">V2Box</button>
+      <button class="category-pill" data-app="OpenVPN" type="button">OpenVPN</button>
+      <button class="category-pill" data-app="Other" type="button">Other</button>
+    </div>
+    <div class="library-stats"><span><b id="total-views">0</b> views</span><span><b id="total-downloads">0</b> downloads</span><button id="library-refresh" class="outline" type="button">Refresh</button></div>
     <div class="panel">
-      <div class="config-filters">
-        <label>Search configurations<input id="config-search" type="search" placeholder="Search host, app, country or file..."></label>
-        <label>Country<select id="country-filter"><option>All countries</option><option>Zimbabwe</option><option>Zambia</option><option>South Africa</option><option>Botswana</option><option>Malawi</option><option>Mozambique</option><option>Other</option></select></label>
+      <div class="library-search"><span>⌕</span><input id="config-search" type="search" placeholder="Search configs, host, country or app..."></div><div class="config-filters">
+        
+        <label>Country<select id="country-filter"><option>All countries</option><option selected>Zimbabwe</option><option>Zambia</option><option>South Africa</option><option>Botswana</option><option>Malawi</option><option>Mozambique</option><option>Other</option></select></label>
         <label>VPN application<select id="app-filter"><option>All applications</option><option>HA Tunnel</option><option>HTTP Custom</option><option>V2Box</option><option>NPV Tunnel</option><option>HTTP Injector</option><option>OpenVPN</option><option>Other</option></select></label>
         <label>Network<select id="network-filter"><option>All networks</option><option>Econet</option><option>NetOne</option><option>Telecel</option><option>Airtel</option><option>MTN</option><option>Other</option></select></label>
       </div>
-      <div id="file-list" class="file-list"><p class="muted">Loading approved files…</p></div><p id="search-empty" class="status hidden">No matching files found.</p></div>
+      <div class="section-head configs-heading"><div><h2>All configurations</h2><p class="muted">Browse community-shared VPN files.</p></div></div><div id="file-list" class="file-list"><p class="muted">Loading approved files…</p></div><p id="search-empty" class="status hidden">No matching files found.</p></div>
   </section>
 
   <section class="section" id="upload">
@@ -129,9 +179,10 @@ body.light .config-filters input,body.light .config-filters select,body.light fo
     <div class="section-head" style="margin-top:15px"><span class="muted">Refresh submissions and files</span><button id="refresh" class="outline" type="button">Refresh</button></div>
   </div><div class="panel" id="admin-gate"><h2>Administrator Panel</h2><p class="muted">This page is restricted to the website administrator.</p></div></section>
 </main>
-<nav class="bottom-nav" aria-label="Quick navigation"><a href="#home">⌂<small>Home</small></a><a href="#files">▣<small>Configs</small></a><a href="#notifications">♧<small>Alerts</small></a><a href="#profile">♙<small>Profile</small></a></nav>
+<nav class="bottom-nav" aria-label="Quick navigation"><a href="#home">⌂<small>Home</small></a><a href="#files">▣<small>Files</small></a><a href="#notifications">♧<small>Notifications</small></a><a href="#profile">♙<small>Profile</small></a></nav>
 <footer>© <span id="year"></span> NARU VPN FILE HUB · HUB • NETWORK · Share responsibly.</footer>
 
+<div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitle"><div class="modal config-modal"><div class="modal-top"><div><div class="app-eyebrow">CONFIGURATION DETAILS</div><h2 id="configModalTitle">VPN configuration</h2></div><button class="close" id="closeConfigModal" aria-label="Close">×</button></div><div id="configModalMeta" class="config-modal-meta"></div><p id="configModalDescription" class="muted">Community-shared configuration file.</p><button class="primary" id="configModalDownload" type="button">Download configuration</button><p class="modal-note">Downloads require a signed-in account. Only download files you trust.</p></div></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Main navigation" aria-hidden="true">
   <div class="drawer-head"><a class="brand" href="#home"><span class="brand-mark">🚀</span><span><span class="brand-name">NARU <em>VPN FILE HUB</em></span><span class="brand-sub">HUB • NETWORK</span></span></a><button class="close" id="closeMenu" aria-label="Close menu">×</button></div>
@@ -260,6 +311,7 @@ body.light .config-filters input,body.light .config-filters select,body.light fo
   const pageMap = {
     "#home": "home",
     "#files": "files",
+    "#notifications": "notifications",
     "#upload": "upload",
     "#billboard": "billboard",
     "#groups": "groups",
@@ -273,7 +325,7 @@ body.light .config-filters input,body.light .config-filters select,body.light fo
   };
 
   const pages = {
-    home: hero,
+    home: document.getElementById("files"),
     signin: signinPage,
     files: document.getElementById("files"),
     upload: document.getElementById("upload"),
@@ -294,6 +346,9 @@ body.light .config-filters input,body.light .config-filters select,body.light fo
     drawer.querySelectorAll(".menu-item").forEach(link => {
       link.classList.toggle("active", pageMap[link.getAttribute("href")] === name);
     });
+    document.querySelectorAll(".bottom-nav a").forEach(link => {
+      link.classList.toggle("active", pageMap[link.getAttribute("href")] === name);
+    });
     document.body.classList.remove("menu-open");
     drawer.setAttribute("aria-hidden", "true");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -305,6 +360,18 @@ body.light .config-filters input,body.light .config-filters select,body.light fo
 
   /* Handle every drawer link, including the Submit to the hub link. */
   drawer.querySelectorAll("a[href^='#']").forEach(link => {
+    link.addEventListener("click", event => {
+      const name = pageMap[link.getAttribute("href")];
+      if (!name) return;
+      event.preventDefault();
+      showPage(name);
+    });
+  });
+  window.addEventListener("hashchange", () => {
+    const name = pageMap[window.location.hash];
+    if (name) showPage(name);
+  });
+  document.querySelectorAll(".bottom-nav a[href^='#'], .topbar a[href^='#']").forEach(link => {
     link.addEventListener("click", event => {
       const name = pageMap[link.getAttribute("href")];
       if (!name) return;
@@ -327,7 +394,7 @@ body.light .config-filters input,body.light .config-filters select,body.light fo
   const closeAccount = document.getElementById("closeAccount");
   if (closeAccount) closeAccount.addEventListener("click", () => showPage("home"));
 
-  /* Start on a clean welcome screen, not the file list. */
+  /* Open directly into the VPN configuration library, like the reference app. */
   showPage("home");
 })();
 </script>

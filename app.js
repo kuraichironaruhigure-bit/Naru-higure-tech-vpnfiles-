@@ -26,12 +26,13 @@
   const viewedThisPage = new Set();
   let currentUser = null;
   let isAdmin = false;
-  let selectedCountry = 'All countries';
+  let selectedCountry = 'Zimbabwe';
   let selectedApp = 'All applications';
   let selectedNetwork = 'All networks';
   let allApprovedFiles = [];
   let configSearch = '';
   let notificationsBound = false;
+  let selectedDetailFile = null;
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -102,6 +103,10 @@
       return;
     }
     allApprovedFiles = result.data || [];
+    const views = allApprovedFiles.reduce((sum, file) => sum + Number(file.view_count || 0), 0);
+    const downloads = allApprovedFiles.reduce((sum, file) => sum + Number(file.download_count || 0), 0);
+    if ($('total-views')) $('total-views').textContent = views.toLocaleString();
+    if ($('total-downloads')) $('total-downloads').textContent = downloads.toLocaleString();
     renderFilteredFiles();
   }
 
@@ -133,18 +138,41 @@
       info.append(title, chips, detail);
       const actions = document.createElement('div');
       actions.className = 'file-actions';
+      const details = document.createElement('button');
+      details.type = 'button';
+      details.className = 'outline';
+      details.textContent = 'Details';
+      details.addEventListener('click', () => openConfigDetails(file));
       const download = document.createElement('button');
       download.type = 'button';
-      download.className = 'outline';
+      download.className = 'primary';
       download.textContent = 'Download';
       download.addEventListener('click', () => downloadFile(file));
-      // Deliberately no View button. A view is counted as soon as this card is rendered.
-      actions.append(download);
+      actions.append(details, download);
       row.append(info, actions);
       box.append(row);
       void recordAutomaticView(file, detail);
     }
   }
+
+  function openConfigDetails(file) {
+    selectedDetailFile = file;
+    const modal = $('configModal');
+    if (!modal) return;
+    $('configModalTitle').textContent = file.title || file.file_name || 'VPN configuration';
+    $('configModalDescription').textContent = `${file.file_name || 'Configuration file'} · Shared by ${file.uploader || 'Community member'}. Only download files you trust.`;
+    const meta = $('configModalMeta');
+    meta.innerHTML = '';
+    for (const value of [file.country || 'Zimbabwe', file.vpn_app || 'Other app', file.network || 'Other network', `${Number(file.view_count || 0)} views`]) {
+      const chip = document.createElement('span'); chip.textContent = value; meta.append(chip);
+    }
+    modal.classList.add('show');
+  }
+  $('closeConfigModal')?.addEventListener('click', () => $('configModal')?.classList.remove('show'));
+  $('configModal')?.addEventListener('click', event => { if (event.target === $('configModal')) $('configModal').classList.remove('show'); });
+  $('configModalDownload')?.addEventListener('click', async () => {
+    if (selectedDetailFile) await downloadFile(selectedDetailFile);
+  });
 
   async function downloadFile(file) {
     if (!currentUser) {
@@ -383,11 +411,24 @@
     if (error) status('admin-status', error.message);
   });
 
-  $('refresh').addEventListener('click', loadApprovedFiles);
+  $('refresh')?.addEventListener('click', loadApprovedFiles);
+  $('library-refresh')?.addEventListener('click', loadApprovedFiles);
   $('user-logout')?.addEventListener('click', async () => { await db.auth.signOut(); });
   $('notifications-refresh')?.addEventListener('click', loadNotifications);
   $('config-search')?.addEventListener('input', e => { configSearch=e.target.value.trim(); renderFilteredFiles(); });
-  $('country-filter')?.addEventListener('change', e => { selectedCountry=e.target.value; loadApprovedFiles(); });
+  document.querySelectorAll('.category-pill[data-app]').forEach(button => button.addEventListener('click', () => {
+    selectedApp = button.dataset.app;
+    $('app-filter').value = selectedApp;
+    document.querySelectorAll('.category-pill').forEach(pill => pill.classList.toggle('active', pill === button));
+    renderFilteredFiles();
+  }));
+  $('change-country')?.addEventListener('click', () => { $('country-filter')?.focus(); $('country-filter')?.scrollIntoView({behavior:'smooth',block:'center'}); });
+  $('country-filter')?.addEventListener('change', e => {
+    selectedCountry=e.target.value;
+    const label=$('popular-country-label');
+    if(label) label.textContent=`Popular configurations in ${selectedCountry === 'All countries' ? 'all countries' : selectedCountry}`;
+    loadApprovedFiles();
+  });
   $('app-filter')?.addEventListener('change', e => { selectedApp=e.target.value; renderFilteredFiles(); });
   $('network-filter')?.addEventListener('change', e => { selectedNetwork=e.target.value; renderFilteredFiles(); });
 
