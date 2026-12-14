@@ -33,6 +33,11 @@
   let configSearch = '';
   let notificationsBound = false;
   let selectedDetailFile = null;
+  let activeInboxFilter = 'all';
+  let activeSavedTab = 'bookmarks';
+  const savedIds = new Set(JSON.parse(localStorage.getItem('naru-vpn-saved') || '[]'));
+  const downloadedIds = new Set(JSON.parse(localStorage.getItem('naru-vpn-downloads') || '[]'));
+  const saveBookmarks = () => localStorage.setItem('naru-vpn-saved', JSON.stringify([...savedIds]));
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -108,6 +113,7 @@
     if ($('total-views')) $('total-views').textContent = views.toLocaleString();
     if ($('total-downloads')) $('total-downloads').textContent = downloads.toLocaleString();
     renderFilteredFiles();
+    renderSavedFiles();
   }
 
   function renderFilteredFiles() {
@@ -143,12 +149,15 @@
       details.className = 'outline';
       details.textContent = 'Details';
       details.addEventListener('click', () => openConfigDetails(file));
+      const save = document.createElement('button');
+      save.type = 'button'; save.className = 'outline'; save.textContent = savedIds.has(String(file.id)) ? '★ Saved' : '☆ Save';
+      save.addEventListener('click', () => { const id=String(file.id); if(savedIds.has(id)) savedIds.delete(id); else savedIds.add(id); saveBookmarks(); save.textContent=savedIds.has(id)?'★ Saved':'☆ Save'; renderSavedFiles(); });
       const download = document.createElement('button');
       download.type = 'button';
       download.className = 'primary';
       download.textContent = 'Download';
       download.addEventListener('click', () => downloadFile(file));
-      actions.append(details, download);
+      actions.append(details, save, download);
       row.append(info, actions);
       box.append(row);
       void recordAutomaticView(file, detail);
@@ -185,8 +194,29 @@
     const { data, error } = await db.storage.from(FILE_BUCKET).createSignedUrl(path, 90);
     if (error) return alert('Download failed: ' + error.message);
     await db.rpc('record_file_download', { file_id: file.id });
+    downloadedIds.add(String(file.id)); localStorage.setItem('naru-vpn-downloads', JSON.stringify([...downloadedIds]));
     window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
   }
+
+  function renderSavedFiles() {
+    const box = $('saved-list'); if (!box) return;
+    const saved = allApprovedFiles.filter(file => (activeSavedTab === 'downloads' ? downloadedIds : savedIds).has(String(file.id)));
+    if (activeSavedTab === 'downloads' && !saved.length) { box.innerHTML = '<p class="muted">No download history in this browser yet.</p>'; return; }
+    box.innerHTML = '';
+    if (!saved.length) { box.innerHTML = '<p class="muted">No saved configurations yet. Tap ☆ Save on a config card to bookmark it.</p>'; return; }
+    for (const file of saved) {
+      const row=document.createElement('div'); row.className='config-card';
+      const info=document.createElement('div'); const title=document.createElement('b'); title.textContent=file.title||file.file_name||'VPN config';
+      const detail=document.createElement('small'); detail.className='config-detail'; detail.textContent=`${file.country||'Zimbabwe'} · ${file.vpn_app||'Other'} · ${file.uploader||'Community member'}`;
+      info.append(title,detail); const actions=document.createElement('div'); actions.className='file-actions';
+      const get=document.createElement('button'); get.className='primary'; get.type='button'; get.textContent='Get'; get.addEventListener('click',()=>downloadFile(file));
+      const remove=document.createElement('button'); remove.className='outline'; remove.type='button'; remove.textContent='Remove'; remove.addEventListener('click',()=>{savedIds.delete(String(file.id));saveBookmarks();renderSavedFiles();renderFilteredFiles();});
+      actions.append(get,remove);row.append(info,actions);box.append(row);
+    }
+  }
+  document.addEventListener('naru:saved-open', renderSavedFiles);
+  $('saved-refresh')?.addEventListener('click', renderSavedFiles);
+  document.querySelectorAll('[data-saved-tab]').forEach(button=>button.addEventListener('click',()=>{activeSavedTab=button.dataset.savedTab;document.querySelectorAll('[data-saved-tab]').forEach(b=>b.classList.toggle('active',b===button));renderSavedFiles();}));
 
   async function loadNotifications() {
     const box = $('notification-list');
@@ -196,8 +226,12 @@
     const { data, error } = await db.from('notifications').select('id,title,body,kind,is_read,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(40);
     if (error) { box.textContent = 'Notifications are not ready. Run the supplied database update. ' + error.message; return; }
     box.innerHTML='';
+    const unreadCount=(data||[]).filter(n=>!n.is_read).length;
+    const badge=$('inbox-badge'); if(badge){badge.textContent=unreadCount;badge.classList.toggle('hidden',unreadCount===0);}
     if (!data?.length) { box.innerHTML='<p class="muted">You have no notifications yet.</p>'; return; }
     for (const item of data) {
+      const kind=String(item.kind||'system').toLowerCase();
+      if(activeInboxFilter!=='all' && !kind.includes(activeInboxFilter)) continue;
       const row=document.createElement('div'); row.className='notification-item'+(item.is_read?'':' unread');
       const title=document.createElement('b'); title.textContent=item.title;
       const body=document.createElement('p'); body.textContent=item.body || '';
@@ -431,6 +465,10 @@
   });
   $('app-filter')?.addEventListener('change', e => { selectedApp=e.target.value; renderFilteredFiles(); });
   $('network-filter')?.addEventListener('change', e => { selectedNetwork=e.target.value; renderFilteredFiles(); });
+
+  document.querySelectorAll('[data-inbox-filter]').forEach(button=>button.addEventListener('click',()=>{
+    activeInboxFilter=button.dataset.inboxFilter;document.querySelectorAll('[data-inbox-filter]').forEach(b=>b.classList.toggle('active',b===button));loadNotifications();
+  }));
 
   async function applySession(session) {
     currentUser = session?.user || null;

@@ -23,8 +23,6 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{ -webkit
 .file-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}.file-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101015;border:1px solid #34313a;border-radius:13px;padding:13px}.file-row>div{min-width:0}.file-row b{display:block;overflow-wrap:anywhere}.file-row small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.file-row button{flex-shrink:0}.file-actions{display:flex;gap:6px;flex-wrap:wrap}.status{font-size:13px;color:#c5c0c8}.hidden{display:none!important}
 form label{display:block;color:#d8d4da;font-size:13px;margin:12px 0}form input{display:block;width:100%;margin-top:6px;padding:12px 13px;background:#09090d;border:1px solid #403943;border-radius:10px;color:white}input[type=file]{padding:10px}.warning{font-size:12px;color:#b8aab0}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.quick-card{padding:16px;border-radius:14px;border:1px solid #34313a;background:#121218}.quick-card strong{display:block;margin-bottom:4px}.quick-card p{margin:0;color:var(--muted);font-size:13px}.quick-card a{display:inline-block;color:#ff6b78;font-weight:800;margin-top:9px;font-size:13px}
 footer{text-align:center;color:#77737d;font-size:12px;padding:30px 15px 45px}
-/* Slide-in navigation */
-.scrim{position:fixed;inset:0;background:#0009;backdrop-filter:blur(5px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}.drawer{position:fixed;right:0;top:0;bottom:0;width:min(85vw,390px);background:#08080b;border-left:1px solid #332b31;z-index:41;transform:translateX(105%);transition:transform .28s ease;padding:22px 18px;overflow:auto;box-shadow:-25px 0 70px #0009}.menu-open .scrim{opacity:1;pointer-events:auto}.menu-open .drawer{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.close{width:38px;height:38px;border-radius:11px;background:#19191f;color:white;border:1px solid #37323a;font-size:21px}.menu-list{display:grid;gap:6px}.menu-item{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:11px;color:#d2cfd5;font-weight:650}.menu-item .mi{width:24px;text-align:center;font-size:19px;color:#ef5361}.menu-item.active{background:#24242b;color:#fff}.menu-item:active{background:#28232a}.menu-submit{width:100%;margin:19px 0 20px;padding:14px}.divider{height:1px;background:#302d35;margin:0 0 17px}.theme-label{font-size:10px;color:#88838d;letter-spacing:1.7px;font-weight:900;margin-bottom:10px}.theme-picker{display:flex;align-items:center;gap:9px;background:#17171d;border:1px solid #35313a;border-radius:30px;padding:9px 13px;width:max-content}.theme-picker button{width:17px;height:17px;border-radius:50%;border:1px solid #888}.theme-picker .t-black{background:#050505}.theme-picker .t-red{background:#ef2638}.theme-picker .t-white{background:#fff}
 /* Account dialog */
 .modal-backdrop{position:fixed;inset:0;z-index:60;background:#000b;display:none;place-items:center;padding:18px}.modal-backdrop.show{display:grid}.modal{width:min(430px,100%);background:#14141b;border:1px solid #42323a;border-radius:18px;padding:21px;box-shadow:var(--shadow)}.modal-top{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0}.modal-tabs{display:flex;gap:8px;margin:16px 0}.modal-tabs button{flex:1}.modal-note{font-size:12px;color:#aaa}
 body.light{--bg:#f4f3f6;--panel:#fff;--panel2:#eee;--text:#17151a;--muted:#68636d;color:var(--text);background:var(--bg)}body.light:before{opacity:.08}body.light .topbar,body.light .drawer{background:#f7f6f8;color:#18151a}body.light .brand-sub,body.light .lead,body.light .muted{color:#69636d}body.light .stat,body.light .panel,body.light .quick-card{background:#fff;border-color:#ddd}body.light .search,body.light .secondary,body.light .icon-btn,body.light .theme-picker{background:#fff;color:#222;border-color:#ddd}body.light .search input,body.light form input{color:#222}body.light .menu-item{color:#39343c}body.light .menu-item.active{background:#e7e4e9;color:#111}body.light .file-row{background:#f8f7f9;border-color:#ddd}body.light .file-row b{color:#19151b}
@@ -86,15 +84,29 @@ body.light .library-search input{color:#222}body.light .library-stats b{color:#2
 @media(min-width:760px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(540px,80vw);border:1px solid #342a34;border-bottom:0;border-radius:17px 17px 0 0}.wrap{padding:0 20px}}
 @media(max-width:560px){.config-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.app-library-head h1{font-size:24px}.config-card{grid-template-columns:minmax(0,1fr)}.file-actions{display:flex}.file-actions button{flex:1}.library-stats{gap:9px}}
 
+
+/* NARU Configs app shell: no drawer or side menu. */
+:root{--bg:#03091c;--panel:#101a2d;--panel2:#17243a;--line:#29374f;--red:#08a9ed;--red2:#087cb9}
+body{background:#03091c;color:#f2f6ff;padding-bottom:95px}body:before{display:none}
+.topbar{height:86px;background:#03091cf7;border-bottom:1px solid #68748b;border-radius:0 0 24px 24px;padding:0 22px}
+.brand-mark{background:#10223a;border-color:#168fc5;color:#35c8ff;box-shadow:0 0 18px #00aaff22}.brand-name em{color:#12b8f4}.brand-sub{color:#8190a8}
+.header-actions{gap:8px}.header-chip,.live-chip{font-size:11px;font-weight:900;letter-spacing:1px;padding:8px 13px;border-radius:20px;background:#121d31;color:#a8b6cb;border:1px solid #26344a}.live-chip{color:#20d6a0;background:#05221f}.live-chip i{display:inline-block;width:8px;height:8px;background:#12c994;border-radius:50%;margin-right:6px}.signin{background:#08a9ed;color:#001525;padding:9px 12px}
+.wrap{width:min(760px,100%);padding:0 15px}.section{display:none;padding:20px 0 24px;scroll-margin-top:90px}.section.active-page{display:block}.panel{background:#101a2d;border:1px solid #25344b;border-radius:24px;box-shadow:none;padding:18px}.app-library-head h1{font-size:25px;letter-spacing:-.5px;margin:3px 0}.app-eyebrow{color:#28c7f7;letter-spacing:2px;font-size:11px;font-weight:900}.muted{color:#8493aa}
+.category-pill,.inbox-filters button,.saved-tabs button{background:#111d31;color:#8291a8;border:1px solid #3a4860;border-radius:30px;padding:10px 15px;font-weight:800}.category-pill.active,.inbox-filters button.active,.saved-tabs button.active{background:#06304a;color:#22baf4;border-color:#075b82}
+.library-stats{background:#0b1428;border:1px solid #202d43;border-radius:18px;padding:12px 15px}.library-search{background:#111d31;border:1px solid #293750;border-radius:28px}.library-search input{color:#eef5ff}.config-filters label{color:#91a0b8}.config-filters select{background:#111d31;border:1px solid #46536b;color:#dce7f7;border-radius:12px}
+.config-card,.file-row,.notification-item,.quick-card{background:#101a2d;border:1px solid #65728a;border-radius:22px;padding:17px}.config-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:170px}.config-card b{font-size:16px}.config-detail{color:#8594aa}.config-chip{background:#1a2a40;color:#9db0c9;border:1px solid #31435c;border-radius:8px}.file-actions .primary{background:#08a9ed;color:#001525}.file-actions .outline{border-color:#26354d;color:#c4d2e5}
+.bottom-nav{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;justify-content:space-around;align-items:center;background:#03091cf7;border:1px solid #5b6880;border-bottom:0;border-radius:22px 22px 0 0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+.bottom-nav a{position:relative;display:grid;justify-items:center;gap:1px;min-width:23%;padding:8px 4px;border-radius:17px;color:#8796ad;font-size:22px;font-weight:800}.bottom-nav small{font-size:11px;color:inherit}.bottom-nav a.active{background:#08a9ed;color:#001525}.nav-badge{position:absolute;right:23%;top:0;background:#ed3157;color:white;border-radius:20px;padding:1px 5px;font-size:10px}
+.inbox-filters{display:flex;gap:8px;overflow:auto;padding:12px 0 20px}.inbox-filters button{white-space:nowrap}.notification-list{display:grid;gap:12px}.notification-item{border-color:#263750}.notification-item.unread{border-color:#0d9cd9}.saved-tabs{display:flex;gap:8px;padding:10px 0 16px}.saved-tabs button{flex:1}.wallet-card{margin:18px 0;padding:18px;background:#0b1428;border:1px solid #283750;border-radius:20px}.wallet-title{color:#e2b94c;font-size:12px;font-weight:900;letter-spacing:1.5px}.wallet-card strong,.wallet-card small{display:block;margin-top:8px}.wallet-card small{color:#8291a8}.creator-link{display:block;background:#111d31;border:1px solid #293b58;border-radius:18px;padding:17px;color:#b4c8ff;font-weight:900;margin:14px 0}.creator-link small{display:block;color:#8394ad;font-weight:500;margin-top:5px}.section h2{font-size:23px}.modal{background:#101a2d;border-color:#34435a}.modal-backdrop{z-index:60}
+footer{padding-bottom:100px}
+@media(min-width:760px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,90vw);border-radius:20px 20px 0 0}.wrap{padding:0 20px}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home" aria-label="Naru Higure File Hub home"><span class="brand-mark">NH</span><span><span class="brand-name">VPN <em>CONFIGS</em></span><span class="brand-sub">NARU HIGURE FILE HUB</span></span></a>
   <div class="header-actions">
-    <a class="icon-btn" href="#notifications" aria-label="Notifications">♧</a>
-    <button class="primary signin" id="openSignin">Sign in</button>
-    <button class="icon-btn" id="openMenu" aria-label="Open menu">☰</button>
+    <span class="header-chip">USER</span><span class="live-chip"><i></i> Live</span><button class="primary signin" id="openSignin">Sign in</button>
   </div>
 </header>
 <main class="wrap" id="home">
@@ -137,6 +149,12 @@ body.light .library-search input{color:#222}body.light .library-stats b{color:#2
       <div class="section-head configs-heading"><div><h2>All configurations</h2><p class="muted">Browse community-shared VPN files.</p></div></div><div id="file-list" class="file-list"><p class="muted">Loading approved files…</p></div><p id="search-empty" class="status hidden">No matching files found.</p></div>
   </section>
 
+  <section class="section" id="saved"><div class="panel">
+    <div class="section-head"><div><h2>Saved Bookmarks</h2><p class="muted">Your bookmarked VPN configurations.</p></div><button class="outline" id="saved-refresh" type="button">Refresh</button></div>
+    <div class="saved-tabs"><button class="active" type="button" data-saved-tab="bookmarks">Saved Bookmarks</button><button type="button" data-saved-tab="downloads">Local Downloads</button></div>
+    <div id="saved-list" class="file-list"><p class="muted">Your saved configurations will appear here.</p></div>
+  </div></section>
+
   <section class="section" id="upload">
     <div class="panel">
       <h2>Submit to the hub</h2><p class="muted">Share a VPN configuration. Submissions stay pending until approved by the administrator.</p>
@@ -152,7 +170,7 @@ body.light .library-search input{color:#222}body.light .library-stats b{color:#2
   </section>
 
   <section class="section" id="billboard"><div class="panel"><h2>Billboard</h2><p class="muted">Featured updates and announcements from Naru Higure Hub.</p><div class="quick-card"><strong>Welcome to Naru Higure File Hub</strong><p>VPN files, group links and channel links in one place.</p></div></div></section>
-  <section class="section" id="notifications"><div class="panel"><div class="section-head"><div><h2>Notifications</h2><p class="muted">File approval updates and account notifications.</p></div><button class="outline" id="notifications-refresh" type="button">Refresh</button></div><p id="notifications-gate" class="muted">Sign in to view notifications.</p><div id="notification-list" class="notification-list"></div></div></section>
+  <section class="section" id="notifications"><div class="panel"><div class="section-head"><div><h2>Notifications</h2><p class="muted">File approval updates and account notifications.</p></div><button class="outline" id="notifications-refresh" type="button">Refresh</button></div><p id="notifications-gate" class="muted">Sign in to view notifications.</p><div class="inbox-filters"><button class="active" data-inbox-filter="all">All</button><button data-inbox-filter="files">Files</button><button data-inbox-filter="creator">Creator</button><button data-inbox-filter="account">Account</button><button data-inbox-filter="admin">Admin</button><button data-inbox-filter="system">System</button></div><div id="notification-list" class="notification-list"></div></div></section>
   <section class="section" id="groups"><div class="panel"><h2>Group Links</h2><p class="muted">Join the official community group.</p><div class="quick-card"><strong>ECONET & NETONE VPN Community</strong><p>Open the WhatsApp group using the link below.</p><a href="https://chat.whatsapp.com/J4SShNGs5da1d2rRdbA1Ka?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join WhatsApp group →</a></div></div></section>
   <section class="section" id="channels"><div class="panel"><h2>Channel Links</h2><p class="muted">Follow the owner channel for updates.</p><div class="quick-card"><strong>ECONET & NETONE VPNS FREE UNLIMITED DATA</strong><p>Follow the WhatsApp channel for new posts and updates.</p><a href="https://whatsapp.com/channel/0029Vb6gqSHGpLHRByWpRx0L" target="_blank" rel="noopener">Follow WhatsApp channel →</a></div></div></section>
   <section class="section" id="community"><div class="panel">
@@ -163,7 +181,7 @@ body.light .library-search input{color:#222}body.light .library-stats b{color:#2
     </div></section>
   <section class="section" id="marketplace"><div class="panel"><h2>Marketplace</h2><p class="muted">A dedicated place for community listings. Listings and payments are not enabled yet, so no purchases will be requested here.</p><div class="quick-card"><strong>Marketplace coming soon</strong><p>Approved VPN files are available in the VPN Files page. New marketplace features can be added when listing and payment rules are defined.</p><a href="#files">Browse approved files →</a></div></div></section>
   <section class="section" id="profile"><div class="panel">
-    <h2>My Profile</h2><p class="muted">Your profile, display name and profile picture.</p>
+    <h2>My Profile</h2><p class="muted">Your profile, creator tools and settings.</p><div class="wallet-card"><div class="wallet-title">◉ POINTS WALLET</div><strong>Rewards not enabled</strong><small>Points and rewarded ads are not active on this version.</small></div><a class="creator-link" href="#upload">✧ &nbsp; Become a Creator <small>Upload VPN configs and grow your audience →</small></a>
     <p id="profile-gate" class="muted">Sign in to manage your profile. <button class="outline" type="button" onclick="document.getElementById('openSignin').click()">Sign in</button></p>
     <div id="profile-preview-wrap" class="quick-card hidden"><img id="profile-preview" alt="Profile picture" src="" class="hidden" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #ef2638"><p id="profile-preview-name" class="muted">No profile picture yet.</p></div>
     <form id="profile-form" class="hidden"><label>Display name<input id="profile-name" maxlength="40" placeholder="Your display name"></label>
@@ -179,30 +197,10 @@ body.light .library-search input{color:#222}body.light .library-stats b{color:#2
     <div class="section-head" style="margin-top:15px"><span class="muted">Refresh submissions and files</span><button id="refresh" class="outline" type="button">Refresh</button></div>
   </div><div class="panel" id="admin-gate"><h2>Administrator Panel</h2><p class="muted">This page is restricted to the website administrator.</p></div></section>
 </main>
-<nav class="bottom-nav" aria-label="Quick navigation"><a href="#home">⌂<small>Home</small></a><a href="#files">▣<small>Files</small></a><a href="#notifications">♧<small>Notifications</small></a><a href="#profile">♙<small>Profile</small></a></nav>
+<nav class="bottom-nav" aria-label="Main navigation"><a href="#files" data-page="configs">⌂<small>Configs</small></a><a href="#saved" data-page="saved">▣<small>Saved</small></a><a href="#notifications" data-page="inbox">♧<small>Inbox</small><b id="inbox-badge" class="nav-badge hidden">0</b></a><a href="#profile" data-page="profile">♙<small>Profile</small></a></nav>
 <footer>© <span id="year"></span> NARU VPN FILE HUB · HUB • NETWORK · Share responsibly.</footer>
 
 <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitle"><div class="modal config-modal"><div class="modal-top"><div><div class="app-eyebrow">CONFIGURATION DETAILS</div><h2 id="configModalTitle">VPN configuration</h2></div><button class="close" id="closeConfigModal" aria-label="Close">×</button></div><div id="configModalMeta" class="config-modal-meta"></div><p id="configModalDescription" class="muted">Community-shared configuration file.</p><button class="primary" id="configModalDownload" type="button">Download configuration</button><p class="modal-note">Downloads require a signed-in account. Only download files you trust.</p></div></div>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Main navigation" aria-hidden="true">
-  <div class="drawer-head"><a class="brand" href="#home"><span class="brand-mark">🚀</span><span><span class="brand-name">NARU <em>VPN FILE HUB</em></span><span class="brand-sub">HUB • NETWORK</span></span></a><button class="close" id="closeMenu" aria-label="Close menu">×</button></div>
-  <nav class="menu-list">
-    <a class="menu-item active" href="#home"><span class="mi">⌂</span>Home</a>
-    <a class="menu-item" href="#files"><span class="mi">▣</span>VPN Files</a>
-    <a class="menu-item" href="#billboard"><span class="mi">🏆</span>Billboard</a>
-    <a class="menu-item" href="#notifications"><span class="mi">🔔</span>Notifications</a>
-    <a class="menu-item" href="#groups"><span class="mi">♧</span>Group Links</a>
-    <a class="menu-item" href="#channels"><span class="mi">◉</span>Channel Links</a>
-    <a class="menu-item" href="#community"><span class="mi">▤</span>Community</a>
-    <a class="menu-item" href="#marketplace"><span class="mi">▢</span>Marketplace</a>
-    <a class="menu-item" href="#profile"><span class="mi">♙</span>My Profile</a>
-    <a class="menu-item hidden" id="admin-menu-link" href="#admin-page"><span class="mi">⚙</span>Admin Panel</a>
-  </nav>
-  <a class="primary menu-submit" href="#upload"><span>＋</span> Submit to the hub</a>
-  <div class="divider"></div><div class="theme-label">THEME</div>
-  <div class="theme-picker"><span>🎨</span><button class="t-black" data-theme="dark" aria-label="Dark theme"></button><button class="t-red" data-theme="red" aria-label="Red accent"></button><button class="t-white" data-theme="light" aria-label="Light theme"></button></div>
-</aside>
-
 <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
   <div class="modal"><div class="modal-top"><h2 id="accountTitle">Welcome to Naru Higure</h2><button class="close" id="closeAccount" aria-label="Close">×</button></div>
     <div class="modal-tabs"><button class="primary" id="tabSignin" type="button">Sign in</button><button class="secondary" id="tabSignup" type="button">Create account</button></div>
@@ -214,25 +212,21 @@ body.light .library-search input{color:#222}body.light .library-stats b{color:#2
 
 <script>
 (()=>{
- const $=id=>document.getElementById(id),body=document.body;
- const drawer=$('drawer');
- function menu(open){body.classList.toggle('menu-open',open);drawer.setAttribute('aria-hidden',String(!open));}
- $('openMenu').addEventListener('click',()=>menu(true));$('closeMenu').addEventListener('click',()=>menu(false));$('scrim').addEventListener('click',()=>menu(false));
- drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
- function setTheme(t){body.classList.toggle('light',t==='light');document.querySelector('meta[name="theme-color"]').content=t==='light'?'#f4f3f6':'#08080b';}
- $('themeHead').addEventListener('click',()=>setTheme(body.classList.contains('light')?'dark':'light'));
- document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
- const modal=$('accountModal');function showModal(mode){modal.classList.add('show');$('accountSignin').classList.toggle('hidden',mode==='signup');$('accountSignup').classList.toggle('hidden',mode!=='signup');$('tabSignin').className=mode==='signup'?'secondary':'primary';$('tabSignup').className=mode==='signup'?'primary':'secondary';$('accountStatus').textContent='Accounts are managed securely by Supabase. Email confirmation may be required.';}
- $('openSignin').addEventListener('click',()=>showModal('signin'));$('heroSignup').addEventListener('click',e=>{e.preventDefault();showModal('signup')});$('closeAccount').addEventListener('click',()=>modal.classList.remove('show'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});$('tabSignin').addEventListener('click',()=>showModal('signin'));$('tabSignup').addEventListener('click',()=>showModal('signup'));
- // Public search filters the approved-file cards rendered by app.js.
- $('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('hubSearch').value.trim().toLowerCase();let visible=0;document.querySelectorAll('#file-list .file-row').forEach(row=>{const yes=!q||row.textContent.toLowerCase().includes(q);row.classList.toggle('hidden',!yes);if(yes)visible++;});$('search-empty').classList.toggle('hidden',visible!==0);$('files').scrollIntoView({behavior:'smooth'});});
+ const $=id=>document.getElementById(id);
+ const modal=$('accountModal');
+ function showModal(mode){modal.classList.add('show');$('accountSignin').classList.toggle('hidden',mode==='signup');$('accountSignup').classList.toggle('hidden',mode!=='signup');$('tabSignin').className=mode==='signup'?'secondary':'primary';$('tabSignup').className=mode==='signup'?'primary':'secondary';$('accountStatus').textContent='Accounts are managed securely by Supabase. Email confirmation may be required.';}
+ $('openSignin').addEventListener('click',()=>showModal('signin'));
+ $('heroSignup')?.addEventListener('click',e=>{e.preventDefault();showModal('signup')});
+ $('closeAccount').addEventListener('click',()=>modal.classList.remove('show'));
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+ $('tabSignin').addEventListener('click',()=>showModal('signin'));$('tabSignup').addEventListener('click',()=>showModal('signup'));
+ $('searchForm')?.addEventListener('submit',e=>{e.preventDefault();$('config-search').value=$('hubSearch').value.trim();$('config-search').dispatchEvent(new Event('input'));location.hash='#files';});
  $('year').textContent=new Date().getFullYear();
- // The account forms use the same public Supabase project as app.js.
  const SUPABASE_URL='https://vmiihzuzdiheyrhmpcor.supabase.co';
  const SUPABASE_KEY='sb_publishable_gwSGws_4eY2lbP4fsnHUqw_EoVMnTov';
  function getAccountClient(){if(window.naruSupabase)return window.naruSupabase;try{return window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;}catch(e){return null;}}
- $('accountSignin').addEventListener('submit',async e=>{e.preventDefault();const accountClient=getAccountClient();if(!accountClient){$('accountStatus').textContent='Supabase is not available. Check your connection.';return;}$('accountStatus').textContent='Signing in…';const {error}=await accountClient.auth.signInWithPassword({email:$('accountEmail').value.trim(),password:$('accountPassword').value});$('accountStatus').textContent=error?error.message:'Signed in successfully.';if(!error)setTimeout(()=>modal.classList.remove('show'),900);});
- $('accountSignup').addEventListener('submit',async e=>{e.preventDefault();const accountClient=getAccountClient();if(!accountClient){$('accountStatus').textContent='Supabase is not available. Check your connection.';return;}$('accountStatus').textContent='Creating your account…';const {data,error}=await accountClient.auth.signUp({email:$('newEmail').value.trim(),password:$('newPassword').value});$('accountStatus').textContent=error?error.message:(data.user?'Account created. Check your email if confirmation is enabled.':'Account request submitted.');if(!error)$('accountSignup').reset();});
+ $('accountSignin').addEventListener('submit',async e=>{e.preventDefault();const c=getAccountClient();if(!c){$('accountStatus').textContent='Supabase is not available. Check your connection.';return;}$('accountStatus').textContent='Signing in…';const {error}=await c.auth.signInWithPassword({email:$('accountEmail').value.trim(),password:$('accountPassword').value});$('accountStatus').textContent=error?error.message:'Signed in successfully.';if(!error)setTimeout(()=>modal.classList.remove('show'),700);});
+ $('accountSignup').addEventListener('submit',async e=>{e.preventDefault();const c=getAccountClient();if(!c){$('accountStatus').textContent='Supabase is not available. Check your connection.';return;}$('accountStatus').textContent='Creating your account…';const {data,error}=await c.auth.signUp({email:$('newEmail').value.trim(),password:$('newPassword').value});$('accountStatus').textContent=error?error.message:(data.user?'Account created. Check your email if confirmation is enabled.':'Account request submitted.');if(!error)$('accountSignup').reset();});
 })();
 </script>
 
@@ -273,129 +267,30 @@ body.light .library-search input{color:#222}body.light .library-stats b{color:#2
 </style>
 
 <script id="naru-page-navigation">
-(() => {
-  const main = document.getElementById("home");
-  const drawer = document.getElementById("drawer");
-  if (!main || !drawer) return;
-
-  const hero = main.querySelector(":scope > .hero");
-  const modalBackdrop = document.getElementById("accountModal");
-  if (!hero || !modalBackdrop) return;
-
-  /* Make the existing Supabase sign-in/sign-up forms a normal page. */
-  const signinPage = document.createElement("section");
-  signinPage.id = "signin-page";
-  signinPage.className = "section";
-  signinPage.innerHTML = `
-    <div class="section-head">
-      <div>
-        <h2>Sign in or create an account</h2>
-        <p class="muted">Sign in to download files and use the community.</p>
-      </div>
-    </div>`;
-  signinPage.appendChild(modalBackdrop);
-  main.appendChild(signinPage);
-
-  /* Simplify the home screen to the welcome message requested. */
-  const heading = hero.querySelector("h1");
-  const lead = hero.querySelector(".lead");
-  if (heading) heading.innerHTML = "Welcome to<br>NARU HIGURE <span class='red'>FILE HUB</span>";
-  if (lead) lead.textContent = "Sign in to get your files and access the community.";
-  const homeButton = document.createElement("button");
-  homeButton.type = "button";
-  homeButton.className = "primary home-signin-link";
-  homeButton.textContent = "Sign in to get your files";
-  homeButton.addEventListener("click", () => showPage("signin"));
-  hero.appendChild(homeButton);
-
-  const pageMap = {
-    "#home": "home",
-    "#files": "files",
-    "#notifications": "notifications",
-    "#upload": "upload",
-    "#billboard": "billboard",
-    "#groups": "groups",
-    "#channels": "channels",
-    "#community": "community",
-    "#marketplace": "marketplace",
-    "#profile": "profile",
-    "#admin-page": "admin-page",
-    "#account": "signin",
-    "#signin": "signin"
-  };
-
-  const pages = {
-    home: document.getElementById("files"),
-    signin: signinPage,
-    files: document.getElementById("files"),
-    upload: document.getElementById("upload"),
-    billboard: document.getElementById("billboard"),
-    groups: document.getElementById("groups"),
-    channels: document.getElementById("channels"),
-    community: document.getElementById("community"),
-    marketplace: document.getElementById("marketplace"),
-    profile: document.getElementById("profile"),
-    "admin-page": document.getElementById("admin-page")
-  };
-
-  function showPage(name) {
-    const target = pages[name] || pages.home;
-    Object.values(pages).forEach(page => {
-      if (page) page.classList.toggle("active-page", page === target);
-    });
-    drawer.querySelectorAll(".menu-item").forEach(link => {
-      link.classList.toggle("active", pageMap[link.getAttribute("href")] === name);
-    });
-    document.querySelectorAll(".bottom-nav a").forEach(link => {
-      link.classList.toggle("active", pageMap[link.getAttribute("href")] === name);
-    });
-    document.body.classList.remove("menu-open");
-    drawer.setAttribute("aria-hidden", "true");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (name === "signin") {
-      const modal = document.getElementById("accountModal");
-      if (modal) modal.classList.add("show");
-    }
-  }
-
-  /* Handle every drawer link, including the Submit to the hub link. */
-  drawer.querySelectorAll("a[href^='#']").forEach(link => {
-    link.addEventListener("click", event => {
-      const name = pageMap[link.getAttribute("href")];
-      if (!name) return;
-      event.preventDefault();
-      showPage(name);
-    });
-  });
-  window.addEventListener("hashchange", () => {
-    const name = pageMap[window.location.hash];
-    if (name) showPage(name);
-  });
-  document.querySelectorAll(".bottom-nav a[href^='#'], .topbar a[href^='#']").forEach(link => {
-    link.addEventListener("click", event => {
-      const name = pageMap[link.getAttribute("href")];
-      if (!name) return;
-      event.preventDefault();
-      showPage(name);
-    });
-  });
-
-  const openSignin = document.getElementById("openSignin");
-  if (openSignin) openSignin.addEventListener("click", () => showPage("signin"));
-
-  const heroSignup = document.getElementById("heroSignup");
-  if (heroSignup) heroSignup.addEventListener("click", event => {
-    event.preventDefault();
-    showPage("signin");
-    const tab = document.getElementById("tabSignup");
-    if (tab) tab.click();
-  });
-
-  const closeAccount = document.getElementById("closeAccount");
-  if (closeAccount) closeAccount.addEventListener("click", () => showPage("home"));
-
-  /* Open directly into the VPN configuration library, like the reference app. */
-  showPage("home");
+(()=>{
+ const pageMap={files:'files',saved:'saved',notifications:'notifications',profile:'profile',upload:'upload',signin:'signin',admin:'admin-page'};
+ const sections=['files','saved','notifications','profile','upload','admin-page'];
+ const signInPage=document.getElementById('signin-page');
+ function showPage(name){
+   const target=pageMap[name]||'files';
+   sections.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('active-page',id===target);});
+   if(signInPage)signInPage.classList.toggle('active-page',target==='signin');
+   document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===(target==='files'?'#files':target==='saved'?'#saved':target==='notifications'?'#notifications':target==='profile'?'#profile':'')));
+   window.scrollTo({top:0,behavior:'smooth'});
+   if(target==='signin'){const m=document.getElementById('accountModal');if(m)m.classList.add('show');}
+   if(target==='upload'&&!window.naruSupabase){location.hash='#files';}
+   if(target==='saved')document.dispatchEvent(new CustomEvent('naru:saved-open'));
+ }
+ document.querySelectorAll('.bottom-nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);showPage(id);history.replaceState(null,'','#'+id);}));
+ document.querySelectorAll('a[href="#upload"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage('upload');history.replaceState(null,'','#upload');}));
+ document.querySelectorAll('a[href="#files"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage('files');history.replaceState(null,'','#files');}));
+ window.addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
+ const hero=document.querySelector('#home > .hero');if(hero)hero.remove();
+ const stats=document.querySelector('#home > .stats');if(stats)stats.remove();
+ document.querySelectorAll('#home > .section').forEach(el=>{if(!sections.includes(el.id)&&el.id!=='signin-page')el.remove();});
+ const signin=document.createElement('section');signin.id='signin-page';signin.className='section';signin.innerHTML='<div class="panel"><h2>Sign in or create an account</h2><p class="muted">Sign in to download configurations and use creator tools.</p></div>';
+ document.getElementById('home').appendChild(signin);
+ showPage(location.hash.slice(1)||'files');
 })();
 </script>
 
