@@ -1,31 +1,33 @@
-NARU HIGURE FILE HUB — COUNTRY FILTER + ADMIN DELETE + 24-HOUR CHAT UPDATE
+NARU VPN FILE HUB — PAGE NAVIGATION + AUTH FIX
 
-This is a minimal update to the existing NARU HIGURE FILE HUB. It keeps the current page design, navigation, login, profiles, uploads, download flow, community, and WhatsApp links.
+Included:
+- Separate Configs, Saved, Inbox and Profile pages using the fixed bottom navigation.
+- No side menu or drawer.
+- Fixed fatal JavaScript startup guard: the redesigned HTML has no legacy login-form element.
+- Guarded optional administrator sign-in controls so they cannot crash member authentication.
+- Shared Supabase client/session handling for sign-in, sign-up, profile and gated downloads.
+- Clear sign-in errors, loading states, email-confirmation guidance and password-reset request.
+- Header reflects whether a user is signed in.
+- Existing country/app/network filters, bookmarks, download history and notification page retained.
 
-FILES IN THIS ZIP
-- index.html — adds country selectors to VPN Files and file submission.
-- app.js — filters approved files by country, saves the selected country, and lets the administrator delete files.
-- supabase-setup.sql — adds the country column, administrator-only storage deletion permission, and automatic 24-hour chat cleanup.
+INSTALL:
+1. Back up the GitHub repository.
+2. Replace index.html and app.js with the files in this ZIP.
+3. Keep existing manifest, icons, service worker and other assets.
+4. Commit to GitHub Pages and wait for deployment.
 
-INSTALL ON THE EXISTING GITHUB REPOSITORY
-1. Download and extract this ZIP.
-2. Open the existing repository: https://github.com/kuraichironaruhigure-bit/Naru-higure-tech-vpnfiles-
-3. Replace only index.html and app.js in the repository root with the files from this ZIP.
-4. Keep your existing manifest.json, service worker, icons, and all other repository files unchanged.
-5. Commit the changes.
+SUPABASE AUTH SETTINGS:
+1. Open Authentication > URL Configuration in the existing Supabase project.
+2. Set Site URL to:
+   https://kuraichironaruhigure-bit.github.io
+3. Add this Redirect URL:
+   https://kuraichironaruhigure-bit.github.io/Naru-higure-tech-vpnfiles-/*
+4. In Authentication > Providers > Email, enable Email if you want email/password accounts.
+5. If Confirm email is enabled, users must click the confirmation email before signing in.
+6. Test by creating a new account with an email you control, confirm it if prompted, then sign in.
 
-DATABASE UPDATE
-1. Open the existing Supabase SQL Editor: https://supabase.com/dashboard/project/vmiihzuzdiheyrhmpcor/sql/new
-2. Run the complete supabase-setup.sql file in one query. It is designed to be re-run and preserves existing file records.
-3. The migration sets existing files to country “Other”. The administrator can assign a country to each existing approved file using the country selector shown on its file card. New submissions must choose a country.
-4. The SQL enables pg_cron and schedules expired chat cleanup every minute. Messages older than 24 hours are excluded from chat immediately and permanently deleted by the scheduled database job, normally within about one minute after reaching 24 hours. If the Supabase project does not permit pg_cron, enable it in Supabase Database > Extensions and run the SQL again.
-
-ADMINISTRATOR
-- The existing administrator remains kuraichironaruhigure@gmail.com and must have app_metadata.role=admin.
-- Only the administrator can see and use Delete buttons for approved and pending files.
-- File deletion removes the object from the private vpn-files storage bucket and then deletes its database record.
-
-LIVE WEBSITE
-https://kuraichironaruhigure-bit.github.io/Naru-higure-tech-vpnfiles-/
-
-This ZIP has been syntax-checked and its archive contents verified, but it has not been deployed or tested against the live Supabase project. No changes have been made to GitHub or Supabase from this package build.
+IMPORTANT:
+- No one can guarantee a live login without testing against the actual Supabase project's Auth settings and a real account.
+- This package has been statically checked; it has not been deployed or live-authenticated.
+- Never put a Supabase service-role key in the website. The public publishable key is intended for browser use.
+- The uploaded screen recording shows the website interface, not a verified HA Tunnel connection. No fake VPN-connected advertisement video is included. Supply an actual HA Tunnel screen recording to use as that ad.

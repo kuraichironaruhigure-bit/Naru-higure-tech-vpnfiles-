@@ -9,7 +9,7 @@
   const FILE_BUCKET = 'vpn-files';
   const AVATAR_BUCKET = 'profile-avatars';
   const $ = (id) => document.getElementById(id);
-  const requiredIds = ['file-list', 'upload-form', 'community-form', 'community-messages', 'profile-form', 'login-form'];
+  const requiredIds = ['file-list', 'upload-form', 'community-form', 'community-messages', 'profile-form'];
   if (requiredIds.some((id) => !$(id))) {
     console.error('NARU HUB: The page HTML does not match the expected File Hub layout.');
     return;
@@ -430,7 +430,7 @@
     await loadAdminFiles();
   }
 
-  $('login-form').addEventListener('submit', async (event) => {
+  $('login-form')?.addEventListener('submit', async (event) => {
     event.preventDefault();
     status('admin-status', 'Signing in…');
     const { error } = await db.auth.signInWithPassword({
@@ -440,7 +440,7 @@
     if (error) status('admin-status', error.message);
   });
 
-  $('logout').addEventListener('click', async () => {
+  $('logout')?.addEventListener('click', async () => {
     const { error } = await db.auth.signOut();
     if (error) status('admin-status', error.message);
   });
@@ -473,13 +473,21 @@
   async function applySession(session) {
     currentUser = session?.user || null;
     isAdmin = currentUser?.app_metadata?.role === 'admin';
+    const authState = $('header-auth-state');
+    const signInButton = $('openSignin');
+    if (authState) authState.textContent = currentUser ? 'SIGNED IN' : 'USER';
+    if (signInButton) signInButton.textContent = currentUser ? 'Account' : 'Sign in';
     const logout = $('logout');
     if (logout) logout.classList.toggle('hidden', !isAdmin);
     if ($('login-form')) $('login-form').classList.toggle('hidden', isAdmin);
     if (isAdmin) {
       status('admin-status', `Administrator signed in: ${currentUser.email || ''}`);
+      $('admin')?.classList.remove('hidden');
+      $('admin-gate')?.classList.add('hidden');
       await loadAdminPanel();
     } else {
+      $('admin')?.classList.add('hidden');
+      $('admin-gate')?.classList.remove('hidden');
       if ($('login-form')) $('login-form').classList.remove('hidden');
       if ($('pending-list')) $('pending-list').innerHTML = '';
       status('admin-status', currentUser ? 'Signed in as a member. Administrator access is restricted.' : '');

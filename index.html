@@ -106,7 +106,7 @@ footer{padding-bottom:100px}
 <header class="topbar">
   <a class="brand" href="#home" aria-label="Naru Higure File Hub home"><span class="brand-mark">NH</span><span><span class="brand-name">VPN <em>CONFIGS</em></span><span class="brand-sub">NARU HIGURE FILE HUB</span></span></a>
   <div class="header-actions">
-    <span class="header-chip">USER</span><span class="live-chip"><i></i> Live</span><button class="primary signin" id="openSignin">Sign in</button>
+    <span class="header-chip" id="header-auth-state">USER</span><span class="live-chip"><i></i> Live</span><button class="primary signin" id="openSignin" type="button">Sign in</button>
   </div>
 </header>
 <main class="wrap" id="home">
@@ -204,7 +204,7 @@ footer{padding-bottom:100px}
 <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
   <div class="modal"><div class="modal-top"><h2 id="accountTitle">Welcome to Naru Higure</h2><button class="close" id="closeAccount" aria-label="Close">×</button></div>
     <div class="modal-tabs"><button class="primary" id="tabSignin" type="button">Sign in</button><button class="secondary" id="tabSignup" type="button">Create account</button></div>
-    <form id="accountSignin"><label>Email<input id="accountEmail" type="email" required autocomplete="email"></label><label>Password<input id="accountPassword" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Sign in</button></form>
+    <form id="accountSignin"><label>Email<input id="accountEmail" type="email" required autocomplete="email"></label><label>Password<input id="accountPassword" type="password" required autocomplete="current-password"></label><button class="primary" id="accountSigninSubmit" type="submit">Sign in</button><button class="outline" id="forgotPassword" type="button" style="width:100%;margin-top:9px">Forgot password?</button></form>
     <form id="accountSignup" class="hidden"><label>Email<input id="newEmail" type="email" required autocomplete="email"></label><label>Create password<input id="newPassword" type="password" minlength="6" required autocomplete="new-password"></label><button class="primary" type="submit">Create free account</button></form>
     <p class="modal-note" id="accountStatus" aria-live="polite">Accounts are managed securely by Supabase. Email confirmation may be required.</p>
   </div>
@@ -214,19 +214,104 @@ footer{padding-bottom:100px}
 (()=>{
  const $=id=>document.getElementById(id);
  const modal=$('accountModal');
- function showModal(mode){modal.classList.add('show');$('accountSignin').classList.toggle('hidden',mode==='signup');$('accountSignup').classList.toggle('hidden',mode!=='signup');$('tabSignin').className=mode==='signup'?'secondary':'primary';$('tabSignup').className=mode==='signup'?'primary':'secondary';$('accountStatus').textContent='Accounts are managed securely by Supabase. Email confirmation may be required.';}
- $('openSignin').addEventListener('click',()=>showModal('signin'));
+ const SUPABASE_URL='https://vmiihzuzdiheyrhmpcor.supabase.co';
+ const SUPABASE_KEY='sb_publishable_gwSGws_4eY2lbP4fsnHUqw_EoVMnTov';
+ const authOptions={auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}};
+ function getClient(){
+   if(window.naruSupabase)return window.naruSupabase;
+   if(!window.supabase?.createClient)return null;
+   window.naruSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,authOptions);
+   return window.naruSupabase;
+ }
+ function showStatus(message,isError=false){
+   const el=$('accountStatus');
+   if(el){el.textContent=message;el.style.color=isError?'#ff8290':'#9fb2c9';}
+ }
+ function showModal(mode){
+   modal.classList.add('show');
+   $('accountSignin').classList.toggle('hidden',mode==='signup');
+   $('accountSignup').classList.toggle('hidden',mode!=='signup');
+   $('tabSignin').className=mode==='signup'?'secondary':'primary';
+   $('tabSignup').className=mode==='signup'?'primary':'secondary';
+   showStatus(mode==='signup'?'Create an account with your email and a password.':'Sign in using your registered email and password.');
+ }
+ $('openSignin').addEventListener('click',()=>{
+   const signedIn=$('header-auth-state')?.textContent==='SIGNED IN';
+   if(signedIn){location.hash='#profile';return;}
+   showModal('signin');
+ });
  $('heroSignup')?.addEventListener('click',e=>{e.preventDefault();showModal('signup')});
  $('closeAccount').addEventListener('click',()=>modal.classList.remove('show'));
  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
- $('tabSignin').addEventListener('click',()=>showModal('signin'));$('tabSignup').addEventListener('click',()=>showModal('signup'));
- $('searchForm')?.addEventListener('submit',e=>{e.preventDefault();$('config-search').value=$('hubSearch').value.trim();$('config-search').dispatchEvent(new Event('input'));location.hash='#files';});
+ $('tabSignin').addEventListener('click',()=>showModal('signin'));
+ $('tabSignup').addEventListener('click',()=>showModal('signup'));
+ $('searchForm')?.addEventListener('submit',e=>{
+   e.preventDefault();
+   const input=$('config-search');
+   if(input){input.value=$('hubSearch').value.trim();input.dispatchEvent(new Event('input'));}
+   if(location.hash!=='#files')location.hash='#files';
+ });
  $('year').textContent=new Date().getFullYear();
- const SUPABASE_URL='https://vmiihzuzdiheyrhmpcor.supabase.co';
- const SUPABASE_KEY='sb_publishable_gwSGws_4eY2lbP4fsnHUqw_EoVMnTov';
- function getAccountClient(){if(window.naruSupabase)return window.naruSupabase;try{return window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;}catch(e){return null;}}
- $('accountSignin').addEventListener('submit',async e=>{e.preventDefault();const c=getAccountClient();if(!c){$('accountStatus').textContent='Supabase is not available. Check your connection.';return;}$('accountStatus').textContent='Signing in…';const {error}=await c.auth.signInWithPassword({email:$('accountEmail').value.trim(),password:$('accountPassword').value});$('accountStatus').textContent=error?error.message:'Signed in successfully.';if(!error)setTimeout(()=>modal.classList.remove('show'),700);});
- $('accountSignup').addEventListener('submit',async e=>{e.preventDefault();const c=getAccountClient();if(!c){$('accountStatus').textContent='Supabase is not available. Check your connection.';return;}$('accountStatus').textContent='Creating your account…';const {data,error}=await c.auth.signUp({email:$('newEmail').value.trim(),password:$('newPassword').value});$('accountStatus').textContent=error?error.message:(data.user?'Account created. Check your email if confirmation is enabled.':'Account request submitted.');if(!error)$('accountSignup').reset();});
+
+ $('accountSignin').addEventListener('submit',async e=>{
+   e.preventDefault();
+   const button=$('accountSigninSubmit');
+   const client=getClient();
+   if(!client){showStatus('Could not load Supabase. Check your internet connection and reload the page.',true);return;}
+   button.disabled=true;button.textContent='Signing in…';showStatus('Checking your account…');
+   try{
+     const {data,error}=await client.auth.signInWithPassword({
+       email:$('accountEmail').value.trim(),
+       password:$('accountPassword').value
+     });
+     if(error)showStatus(error.message,true);
+     else if(data?.session){
+       showStatus('Signed in successfully.');
+       $('header-auth-state').textContent='SIGNED IN';
+       $('openSignin').textContent='Account';
+       setTimeout(()=>modal.classList.remove('show'),500);
+     }else showStatus('Sign-in response received, but no active session was returned. Check email confirmation.',true);
+   }catch(err){showStatus(err?.message||'Sign-in failed. Please try again.',true);}
+   finally{button.disabled=false;button.textContent='Sign in';}
+ });
+
+ $('accountSignup').addEventListener('submit',async e=>{
+   e.preventDefault();
+   const button=$('accountSignup').querySelector('button[type="submit"]');
+   const client=getClient();
+   if(!client){showStatus('Could not load Supabase. Check your internet connection and reload the page.',true);return;}
+   button.disabled=true;button.textContent='Creating account…';showStatus('Creating your account…');
+   try{
+     const {data,error}=await client.auth.signUp({
+       email:$('newEmail').value.trim(),
+       password:$('newPassword').value
+     });
+     if(error)showStatus(error.message,true);
+     else if(data?.session){
+       showStatus('Account created and signed in.');
+       $('header-auth-state').textContent='SIGNED IN';
+       $('openSignin').textContent='Account';
+       setTimeout(()=>modal.classList.remove('show'),600);
+       $('accountSignup').reset();
+     }else{
+       showStatus('Account created. Check your email for the confirmation link, then return here to sign in.');
+       $('accountSignup').reset();
+     }
+   }catch(err){showStatus(err?.message||'Account creation failed. Please try again.',true);}
+   finally{button.disabled=false;button.textContent='Create free account';}
+ });
+
+ $('forgotPassword').addEventListener('click',async()=>{
+   const email=$('accountEmail').value.trim();
+   if(!email){showStatus('Enter your email address first, then choose Forgot password.',true);$('accountEmail').focus();return;}
+   const client=getClient();
+   if(!client){showStatus('Supabase is not available. Check your connection.',true);return;}
+   showStatus('Sending password reset email…');
+   try{
+     const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+     showStatus(error?error.message:'If this email belongs to an account, a password reset link will be sent.',!!error);
+   }catch(err){showStatus(err?.message||'Could not request a password reset.',true);}
+ });
 })();
 </script>
 
