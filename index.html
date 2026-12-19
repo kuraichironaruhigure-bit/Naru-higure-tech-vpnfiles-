@@ -367,17 +367,66 @@ footer{padding-bottom:100px}
 </style>
 
 <script id="naru-page-navigation">
-(()=>{
- const sections=['files','saved','search','inbox','notifications','profile','upload','admin-page','countries','applications','downloads','monitoring','wallet','creator','settings','groups','channels','community','marketplace','billboard'];
- const bottomFor={files:'files',saved:'saved',inbox:'inbox',notifications:'inbox',profile:'profile'};
- function showPage(name){const target=sections.includes(name)?name:'files';sections.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('active-page',id===target);});document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===bottomFor[target]));window.scrollTo({top:0,behavior:'smooth'});if(target==='signin')document.getElementById('accountModal')?.classList.add('show');if(target==='saved')document.dispatchEvent(new CustomEvent('naru:saved-open'));if(target==='downloads')document.dispatchEvent(new CustomEvent('naru:downloads-open'));if(target==='monitoring')document.dispatchEvent(new CustomEvent('naru:monitoring-open'));}
- function go(name){showPage(name);history.replaceState(null,'','#'+name);}
- document.querySelectorAll('.bottom-nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.page||a.getAttribute('href').slice(1));}));
- document.addEventListener('click',e=>{const el=e.target.closest('[data-go],a[href^="#"]');if(!el)return;const name=el.dataset.go||el.getAttribute('href').slice(1);if(!sections.includes(name))return;e.preventDefault();if(el.dataset.country&&document.getElementById('country-filter')){document.getElementById('country-filter').value=el.dataset.country;document.getElementById('country-filter').dispatchEvent(new Event('change'));}if(el.dataset.app&&document.getElementById('app-filter')){document.getElementById('app-filter').value=el.dataset.app;document.getElementById('app-filter').dispatchEvent(new Event('change'));}go(name);});
- window.addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
- document.querySelector('#home > .hero')?.remove();document.querySelector('#home > .stats')?.remove();showPage(location.hash.slice(1)||'files');
+(() => {
+  const pageIds = ['files','saved','search','inbox','notifications','profile','upload','admin-page','countries','applications','downloads','monitoring','wallet','creator','settings','groups','channels','community','marketplace','billboard'];
+  const navPage = {files:'files', saved:'saved', inbox:'inbox', notifications:'inbox', profile:'profile'};
+  function showPage(requested) {
+    const page = pageIds.includes(requested) ? requested : 'files';
+    pageIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const visible = id === page;
+      el.classList.toggle('active-page', visible);
+      el.hidden = !visible;
+      el.style.display = visible ? 'block' : 'none';
+      el.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    });
+    document.querySelectorAll('.bottom-nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === (navPage[page] || page));
+      if (a.dataset.page === (navPage[page] || page)) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    if (page === 'saved') document.dispatchEvent(new CustomEvent('naru:saved-open'));
+    if (page === 'downloads') document.dispatchEvent(new CustomEvent('naru:downloads-open'));
+    if (page === 'monitoring') document.dispatchEvent(new CustomEvent('naru:monitoring-open'));
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  function navigate(page) {
+    if (!pageIds.includes(page)) return;
+    showPage(page);
+    history.replaceState(null, '', '#' + page);
+  }
+  document.querySelectorAll('.bottom-nav a').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); navigate(a.dataset.page || a.getAttribute('href').slice(1)); });
+  });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('[data-go], a[href^="#"]');
+    if (!link || link.closest('.bottom-nav')) return;
+    const page = link.dataset.go || link.getAttribute('href').slice(1);
+    if (!pageIds.includes(page)) return;
+    e.preventDefault();
+    if (link.dataset.country && document.getElementById('country-filter')) {
+      const f = document.getElementById('country-filter'); f.value = link.dataset.country; f.dispatchEvent(new Event('change'));
+    }
+    if (link.dataset.app && document.getElementById('app-filter')) {
+      const f = document.getElementById('app-filter'); f.value = link.dataset.app; f.dispatchEvent(new Event('change'));
+    }
+    navigate(page);
+  });
+  window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
+  showPage(location.hash.slice(1) || 'files');
 })();
 </script>
 
+<style id="naru-strict-single-page">
+/* Exactly one page is visible at a time. Legacy #files rules cannot override this. */
+#home > .section:not(.active-page) { display:none !important; }
+#home > .section.active-page { display:block !important; }
+#home > #files:not(.active-page) { display:none !important; }
+#home > #files.active-page { display:block !important; }
+#home > .section[hidden] { display:none !important; }
+.bottom-nav a.active { color:#f5fbff !important; }
+.bottom-nav a.active small { color:#08a9ed !important; }
+</style>
 </body>
 </html>
