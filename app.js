@@ -64,8 +64,9 @@
       label.innerHTML = 'Country<select id="upload-country" required><option value="Zimbabwe">Zimbabwe</option><option value="Zambia">Zambia</option><option value="South Africa">South Africa</option><option value="Botswana">Botswana</option><option value="Malawi">Malawi</option><option value="Mozambique">Mozambique</option><option value="Other">Other</option></select>';
       $('upload-form').insertBefore(label, $('upload-form').querySelector('button[type="submit"]'));
     }
-    if (!$('upload-app')) { const l=document.createElement('label'); l.textContent='VPN application'; const s=document.createElement('select'); s.id='upload-app'; s.innerHTML='<option>HA Tunnel</option><option>HTTP Custom</option><option>V2Box</option><option>NPV Tunnel</option><option>HTTP Injector</option><option>OpenVPN</option><option>Other</option>'; l.append(s); $('upload-form').insertBefore(l,$('upload-form').querySelector('button[type="submit"]')); }
+    if (!$('upload-app')) { const l=document.createElement('label'); l.textContent='VPN application'; const s=document.createElement('select'); s.id='upload-app'; s.innerHTML='<option>HA Tunnel</option><option>HTTP Custom</option><option>V2Box</option><option>Stark VPN</option><option>NPV Tunnel</option><option>HTTP Injector</option><option>OpenVPN</option><option>Other</option>'; l.append(s); $('upload-form').insertBefore(l,$('upload-form').querySelector('button[type="submit"]')); }
     if (!$('upload-network')) { const l=document.createElement('label'); l.textContent='Network / operator'; const s=document.createElement('select'); s.id='upload-network'; s.innerHTML='<option>Econet</option><option>NetOne</option><option>Telecel</option><option>Airtel</option><option>MTN</option><option>Other</option>'; l.append(s); $('upload-form').insertBefore(l,$('upload-form').querySelector('button[type="submit"]')); }
+    if (!$('upload-expiry-days')) { const l=document.createElement('label'); l.textContent='File expiry'; const s=document.createElement('select'); s.id='upload-expiry-days'; s.innerHTML='<option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="0">No expiry date</option>'; l.append(s); $('upload-form').insertBefore(l,$('upload-form').querySelector('button[type="submit"]')); }
   }
   ensureCountryControls();
 
@@ -117,6 +118,7 @@
     if ($('total-downloads')) $('total-downloads').textContent = downloads.toLocaleString();
     renderFilteredFiles();
     renderSavedFiles();
+    if (location.hash === '#downloads') document.dispatchEvent(new CustomEvent('naru:downloads-open'));
   }
 
   function renderFilteredFiles() {
@@ -350,7 +352,8 @@
       status: 'pending',
       country: $('upload-country')?.value || 'Zimbabwe',
       vpn_app: $('upload-app')?.value || 'Other',
-      network: $('upload-network')?.value || 'Other'
+      network: $('upload-network')?.value || 'Other',
+      expires_at: Number($('upload-expiry-days')?.value || 0) > 0 ? new Date(Date.now() + Number($('upload-expiry-days').value) * 86400000).toISOString() : null
     };
     const saved = await db.from('vpn_submissions').insert(record);
     if (saved.error) {
@@ -443,15 +446,17 @@
   $('refresh')?.addEventListener('click', loadApprovedFiles);
   $('library-refresh')?.addEventListener('click', loadApprovedFiles);
   $('user-logout')?.addEventListener('click', async () => { await db.auth.signOut(); });
+  $('settings-signout')?.addEventListener('click', async () => { await db.auth.signOut(); location.hash='#files'; });
   $('notifications-refresh')?.addEventListener('click', loadNotifications);
   $('config-search')?.addEventListener('input', e => { configSearch=e.target.value.trim(); renderFilteredFiles(); });
+  $('search-page-form')?.addEventListener('submit', e => { e.preventDefault(); configSearch=$('config-search').value.trim(); renderFilteredFiles(); location.hash='#files'; });
   document.querySelectorAll('.category-pill[data-app]').forEach(button => button.addEventListener('click', () => {
     selectedApp = button.dataset.app;
     $('app-filter').value = selectedApp;
     document.querySelectorAll('.category-pill').forEach(pill => pill.classList.toggle('active', pill === button));
     renderFilteredFiles();
   }));
-  $('change-country')?.addEventListener('click', () => { $('country-filter')?.focus(); $('country-filter')?.scrollIntoView({behavior:'smooth',block:'center'}); });
+  $('change-country')?.addEventListener('click', () => { location.hash='#countries'; });
   $('country-filter')?.addEventListener('change', e => {
     selectedCountry=e.target.value;
     const label=$('popular-country-label');
@@ -464,6 +469,33 @@
   document.querySelectorAll('[data-inbox-filter]').forEach(button=>button.addEventListener('click',()=>{
     activeInboxFilter=button.dataset.inboxFilter;document.querySelectorAll('[data-inbox-filter]').forEach(b=>b.classList.toggle('active',b===button));loadNotifications();
   }));
+
+  async function loadPrivateMonitoring() {
+    const box=$('monitoring-list'); if(!box) return;
+    if(!currentUser){ status('monitoring-gate','Sign in to view your private monitoring records.'); box.innerHTML=''; return; }
+    status('monitoring-gate',isAdmin?'Administrator view: all authorised file monitoring records.':'Showing monitoring records for files you own.');
+    const {data,error}=await db.from('vpn_file_monitoring').select('file_id,owner_id,file_title,file_name,active_connections,total_connections,bytes_up,bytes_down,expires_at,last_seen_at,updated_at').order('updated_at',{ascending:false}).limit(200);
+    if(error){box.textContent='Monitoring database is not ready. Run the supplied SQL update. '+error.message;return;}
+    if(!data?.length){box.innerHTML='<p class="muted">No monitored files yet. Upload a file and select its expiry period.</p>';return;}
+    box.innerHTML='';
+    const fmt=n=>{n=Number(n||0);return n>=1073741824?(n/1073741824).toFixed(2)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':(n/1024).toFixed(1)+' KB';};
+    for(const item of data){
+      const card=document.createElement('article');card.className='config-card';
+      const info=document.createElement('div');
+      const title=document.createElement('b');title.textContent=item.file_title||item.file_name||('File '+String(item.file_id).slice(0,8));
+      const details=document.createElement('small');details.className='config-detail';
+      const used=Number(item.bytes_up||0)+Number(item.bytes_down||0);
+      const expiry=item.expires_at?Math.max(0,Math.ceil((new Date(item.expires_at)-Date.now())/86400000))+' days left': 'No expiry set';
+      details.textContent=`Active connections: ${Number(item.active_connections||0)} · Total sessions: ${Number(item.total_connections||0)} · Total used: ${fmt(used)} (up ${fmt(item.bytes_up)}, down ${fmt(item.bytes_down)}) · Expiry: ${expiry} · Last activity: ${item.last_seen_at?new Date(item.last_seen_at).toLocaleString():'Not reported'}`;
+      info.append(title,details);card.append(info);box.append(card);
+    }
+  }
+  document.addEventListener('naru:monitoring-open',()=>{void loadPrivateMonitoring();});
+  document.addEventListener('naru:downloads-open',()=>{
+    const box=$('downloads-list');if(!box)return;const rows=allApprovedFiles.filter(f=>downloadedIds.has(String(f.id)));
+    box.innerHTML='';if(!rows.length){box.innerHTML='<p class="muted">No local download history found on this device.</p>';return;}
+    rows.forEach(f=>{const row=document.createElement('article');row.className='config-card';const info=document.createElement('div');const b=document.createElement('b');b.textContent=f.title||f.file_name;const d=document.createElement('small');d.className='config-detail';d.textContent=f.country||'Configuration';info.append(b,d);row.append(info);box.append(row);});
+  });
 
   async function applySession(session) {
     currentUser = session?.user || null;
@@ -492,12 +524,14 @@
       await loadCommunity();
       await loadProfile();
       await loadNotifications();
+      if (location.hash === '#monitoring') await loadPrivateMonitoring();
       $('upload-form')?.classList.remove('hidden'); $('upload-gate')?.classList.add('hidden');
       $('community-form')?.classList.remove('hidden'); $('community-messages')?.classList.remove('hidden'); $('community-gate')?.classList.add('hidden');
       $('profile-form')?.classList.remove('hidden'); $('profile-gate')?.classList.add('hidden'); $('profile-preview-wrap')?.classList.remove('hidden'); $('user-logout')?.classList.remove('hidden');
     } else {
       await loadCommunity();
       await loadNotifications();
+      if (location.hash === '#monitoring') await loadPrivateMonitoring();
       $('upload-form')?.classList.add('hidden'); $('upload-gate')?.classList.remove('hidden');
       $('community-form')?.classList.add('hidden'); $('community-messages')?.classList.add('hidden'); $('community-gate')?.classList.remove('hidden');
       $('profile-form')?.classList.add('hidden'); $('profile-gate')?.classList.remove('hidden'); $('profile-preview-wrap')?.classList.add('hidden'); $('user-logout')?.classList.add('hidden');

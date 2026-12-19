@@ -117,6 +117,7 @@ footer{padding-bottom:100px}
 .bottom-nav{min-height:78px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border:1px solid #6b7890;border-bottom:0;border-radius:22px 22px 0 0}
 .bottom-nav a{min-width:23%;font-size:24px}.bottom-nav small{font-size:11px}
 @media(max-width:560px){.config-card{grid-template-columns:minmax(0,1fr) auto;padding:16px 13px}.config-card .file-actions{flex-direction:column}.config-card .file-actions button{width:42px}.config-card .file-actions .primary{width:54px}.config-card-stats{gap:14px}.brand-name{font-size:16px}.header-actions{gap:5px}.header-chip,.live-chip,.points-chip{padding:7px 8px;font-size:9px}}
+.page-link{display:block;text-align:left;color:#e7f4ff;text-decoration:none;cursor:pointer}.page-link:hover{border-color:#08a9ed;background:#10243b}#monitoring .warning{line-height:1.5}.section.active-page{min-height:65vh}
 </style>
 </head>
 <body>
@@ -147,28 +148,15 @@ footer{padding-bottom:100px}
 
   <section class="section" id="files">
     <div class="app-library-head"><div><div class="app-eyebrow">NARU VPN LIBRARY</div><h1>Popular configurations</h1><p class="muted" id="popular-country-label">Popular configurations in Zimbabwe</p></div><button class="outline change-country" id="change-country" type="button">Change country</button></div>
-    <div class="category-strip" aria-label="Quick application filters">
-      <button class="category-pill active" data-app="All applications" type="button">All</button>
-      <button class="category-pill" data-app="HA Tunnel" type="button">HA Tunnel</button>
-      <button class="category-pill" data-app="HTTP Custom" type="button">HTTP Custom</button>
-      <button class="category-pill" data-app="V2Box" type="button">V2Box</button>
-      <button class="category-pill" data-app="OpenVPN" type="button">OpenVPN</button>
-      <button class="category-pill" data-app="Other" type="button">Other</button>
-    </div>
+    <div class="quick-grid config-shortcuts"><a class="quick-card page-link" href="#search">⌕ Search</a><a class="quick-card page-link" href="#countries">🌍 Countries</a><a class="quick-card page-link" href="#applications">▦ VPN Applications</a><a class="quick-card page-link" href="#upload">＋ Upload</a></div>
     <div class="library-stats"><span><b id="total-views">0</b> views</span><span><b id="total-downloads">0</b> downloads</span><button id="library-refresh" class="outline" type="button">Refresh</button></div>
-    <div class="panel">
-      <div class="library-search"><span>⌕</span><input id="config-search" type="search" placeholder="Search configs, host, country or app..."></div><div class="config-filters">
-        
-        <label>Country<select id="country-filter"><option>All countries</option><option selected>Zimbabwe</option><option>Zambia</option><option>South Africa</option><option>Botswana</option><option>Malawi</option><option>Mozambique</option><option>Other</option></select></label>
-        <label>VPN application<select id="app-filter"><option>All applications</option><option>HA Tunnel</option><option>HTTP Custom</option><option>V2Box</option><option>NPV Tunnel</option><option>HTTP Injector</option><option>OpenVPN</option><option>Other</option></select></label>
-        <label>Network<select id="network-filter"><option>All networks</option><option>Econet</option><option>NetOne</option><option>Telecel</option><option>Airtel</option><option>MTN</option><option>Other</option></select></label>
-      </div>
+    <div class="panel"><div class="hidden" aria-hidden="true"><select id="country-filter"><option>All countries</option><option selected>Zimbabwe</option><option>Zambia</option><option>South Africa</option><option>Botswana</option><option>Malawi</option><option>Mozambique</option><option>Other</option></select><select id="app-filter"><option>All applications</option><option>HA Tunnel</option><option>HTTP Custom</option><option>V2Box</option><option>Stark VPN</option><option>NPV Tunnel</option><option>HTTP Injector</option><option>OpenVPN</option><option>Other</option></select><select id="network-filter"><option>All networks</option><option>Econet</option><option>NetOne</option><option>Telecel</option><option>Airtel</option><option>MTN</option><option>Other</option></select></div>
       <div class="section-head configs-heading"><div><h2>All configurations</h2><p class="muted">Browse community-shared VPN files.</p></div></div><div id="file-list" class="file-list"><p class="muted">Loading approved files…</p></div><p id="search-empty" class="status hidden">No matching files found.</p></div>
   </section>
 
   <section class="section" id="saved"><div class="panel">
     <div class="section-head"><div><h2>Saved Bookmarks</h2><p class="muted">Your bookmarked VPN configurations.</p></div><button class="outline" id="saved-refresh" type="button">Refresh</button></div>
-    <div class="saved-tabs"><button class="active" type="button" data-saved-tab="bookmarks">Saved Bookmarks</button><button type="button" data-saved-tab="downloads">Local Downloads</button></div>
+    
     <div id="saved-list" class="file-list"><p class="muted">Your saved configurations will appear here.</p></div>
   </div></section>
 
@@ -187,6 +175,7 @@ footer{padding-bottom:100px}
   </section>
 
   <section class="section" id="billboard"><div class="panel"><h2>Billboard</h2><p class="muted">Featured updates and announcements from Naru Higure Hub.</p><div class="quick-card"><strong>Welcome to Naru Higure File Hub</strong><p>VPN files, group links and channel links in one place.</p></div></div></section>
+  <section class="section" id="inbox"><div class="panel"><h2>Inbox</h2><p class="muted">Your private messages and updates.</p><div class="quick-grid"><a class="quick-card page-link" href="#community">Community Messages</a><a class="quick-card page-link" href="#notifications">Notifications</a></div><div id="inbox-message-summary" class="notification-list"><p class="muted">Open Community Messages to view your conversation.</p></div></div></section>
   <section class="section" id="notifications"><div class="panel"><div class="section-head"><div><h2>Notifications</h2><p class="muted">File approval updates and account notifications.</p></div><button class="outline" id="notifications-refresh" type="button">Refresh</button></div><p id="notifications-gate" class="muted">Sign in to view notifications.</p><div class="inbox-filters"><button class="active" data-inbox-filter="all">All</button><button data-inbox-filter="files">Files</button><button data-inbox-filter="creator">Creator</button><button data-inbox-filter="account">Account</button><button data-inbox-filter="admin">Admin</button><button data-inbox-filter="system">System</button></div><div id="notification-list" class="notification-list"></div></div></section>
   <section class="section" id="groups"><div class="panel"><h2>Group Links</h2><p class="muted">Join the official community group.</p><div class="quick-card"><strong>ECONET & NETONE VPN Community</strong><p>Open the WhatsApp group using the link below.</p><a href="https://chat.whatsapp.com/J4SShNGs5da1d2rRdbA1Ka?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join WhatsApp group →</a></div></div></section>
   <section class="section" id="channels"><div class="panel"><h2>Channel Links</h2><p class="muted">Follow the owner channel for updates.</p><div class="quick-card"><strong>ECONET & NETONE VPNS FREE UNLIMITED DATA</strong><p>Follow the WhatsApp channel for new posts and updates.</p><a href="https://whatsapp.com/channel/0029Vb6gqSHGpLHRByWpRx0L" target="_blank" rel="noopener">Follow WhatsApp channel →</a></div></div></section>
@@ -198,7 +187,7 @@ footer{padding-bottom:100px}
     </div></section>
   <section class="section" id="marketplace"><div class="panel"><h2>Marketplace</h2><p class="muted">A dedicated place for community listings. Listings and payments are not enabled yet, so no purchases will be requested here.</p><div class="quick-card"><strong>Marketplace coming soon</strong><p>Approved VPN files are available in the VPN Files page. New marketplace features can be added when listing and payment rules are defined.</p><a href="#files">Browse approved files →</a></div></div></section>
   <section class="section" id="profile"><div class="panel">
-    <h2>My Profile</h2><p class="muted">Your profile, creator tools and settings.</p><div class="wallet-card"><div class="wallet-title">◉ POINTS WALLET</div><strong>Rewards not enabled</strong><small>Points and rewarded ads are not active on this version.</small></div><a class="creator-link" href="#upload">✧ &nbsp; Become a Creator <small>Upload VPN configs and grow your audience →</small></a>
+    <h2>My Profile</h2><p class="muted">Your profile, creator tools and settings.</p><div class="quick-grid"><a class="quick-card page-link" href="#wallet">Points Wallet</a><a class="quick-card page-link" href="#creator">Creator Tools</a><a class="quick-card page-link" href="#settings">Settings</a><a class="quick-card page-link" href="#monitoring">My File Monitoring</a><a class="quick-card page-link" href="#groups">Groups</a><a class="quick-card page-link" href="#channels">Channels</a><a class="quick-card page-link" href="#community">Community Chat</a><a class="quick-card page-link" href="#admin-page">Admin Dashboard</a></div>
     <p id="profile-gate" class="muted">Sign in to manage your profile. <button class="outline" type="button" onclick="document.getElementById('openSignin').click()">Sign in</button></p>
     <div id="profile-preview-wrap" class="quick-card hidden"><img id="profile-preview" alt="Profile picture" src="" class="hidden" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #ef2638"><p id="profile-preview-name" class="muted">No profile picture yet.</p></div>
     <form id="profile-form" class="hidden"><label>Display name<input id="profile-name" maxlength="40" placeholder="Your display name"></label>
@@ -208,13 +197,21 @@ footer{padding-bottom:100px}
     <button class="outline hidden" id="user-logout" type="button">Sign out</button>
     </div></section>
 
+  <section class="section" id="search"><div class="panel"><h2>Search configurations</h2><p class="muted">Search by configuration name, file, country or VPN app.</p><form id="search-page-form"><input id="config-search" type="search" placeholder="Search configurations…" aria-label="Search configurations"><button class="primary" type="submit">Search</button></form></div></section>
+  <section class="section" id="countries"><div class="panel"><h2>Countries</h2><p class="muted">Choose a country to view its configurations.</p><div class="quick-grid"><button class="quick-card page-link" data-go="files" data-country="Zimbabwe">🇿🇼 Zimbabwe</button><button class="quick-card page-link" data-go="files" data-country="South Africa">🇿🇦 South Africa</button><button class="quick-card page-link" data-go="files" data-country="Zambia">🇿🇲 Zambia</button><button class="quick-card page-link" data-go="files" data-country="Botswana">🇧🇼 Botswana</button><button class="quick-card page-link" data-go="files" data-country="Malawi">🇲🇼 Malawi</button><button class="quick-card page-link" data-go="files" data-country="Mozambique">🇲🇿 Mozambique</button><button class="quick-card page-link" data-go="files" data-country="All countries">🌍 All countries</button></div></div></section>
+  <section class="section" id="applications"><div class="panel"><h2>VPN Applications</h2><p class="muted">Choose an app to filter its own configuration feed.</p><div class="quick-grid"><button class="quick-card page-link" data-go="files" data-app="HA Tunnel">HA Tunnel</button><button class="quick-card page-link" data-go="files" data-app="HTTP Custom">HTTP Custom</button><button class="quick-card page-link" data-go="files" data-app="Stark VPN">Stark VPN</button><button class="quick-card page-link" data-go="files" data-app="V2Box">V2Box</button><button class="quick-card page-link" data-go="files" data-app="NPV Tunnel">NPV Tunnel</button><button class="quick-card page-link" data-go="files" data-app="OpenVPN">OpenVPN</button></div></div></section>
+  <section class="section" id="downloads"><div class="panel"><h2>Downloads</h2><p class="muted">Your locally recorded downloads on this device.</p><div id="downloads-list" class="file-list"><p class="muted">Your downloads will appear here.</p></div></div></section>
+  <section class="section" id="monitoring"><div class="panel"><h2>Private File Monitoring</h2><p class="muted">Only the file owner and authorised administrators can view these records.</p><p id="monitoring-gate" class="muted">Sign in to view monitoring records.</p><div id="monitoring-list" class="file-list"><p class="muted">No monitoring records loaded.</p></div><p class="warning">Live connection counts and data usage require a compatible VPN server to send signed telemetry. A configuration file alone cannot measure VPN traffic.</p></div></section>
+  <section class="section" id="wallet"><div class="panel"><h2>Points Wallet</h2><div class="wallet-card"><div class="wallet-title">POINTS WALLET</div><strong>Rewards not enabled</strong><small>Your balance will appear here when rewards are connected.</small></div></div></section>
+  <section class="section" id="creator"><div class="panel"><h2>Creator Tools</h2><div class="quick-grid"><a class="quick-card page-link" href="#upload">Upload a configuration</a><a class="quick-card page-link" href="#monitoring">Private file monitoring</a></div></div></section>
+  <section class="section" id="settings"><div class="panel"><h2>Settings</h2><p class="muted">Account settings.</p><button class="outline" id="settings-signout" type="button">Sign out</button></div></section>
   <section class="section" id="admin-page"><div class="panel hidden" id="admin">
     <h2>Administrator Dashboard</h2><p class="muted">Only the site administrator can review and approve submitted files.</p>
     <p id="admin-status" class="status" aria-live="polite"></p><div id="pending-list" class="file-list"></div>
     <div class="section-head" style="margin-top:15px"><span class="muted">Refresh submissions and files</span><button id="refresh" class="outline" type="button">Refresh</button></div>
   </div><div class="panel" id="admin-gate"><h2>Administrator Panel</h2><p class="muted">This page is restricted to the website administrator.</p></div></section>
 </main>
-<nav class="bottom-nav" aria-label="Main navigation"><a href="#files" data-page="configs">⌂<small>Configs</small></a><a href="#saved" data-page="saved">▣<small>Saved</small></a><a href="#notifications" data-page="inbox">♧<small>Inbox</small><b id="inbox-badge" class="nav-badge hidden">0</b></a><a href="#profile" data-page="profile">♙<small>Profile</small></a></nav>
+<nav class="bottom-nav" aria-label="Main navigation"><a href="#files" data-page="files">⌂<small>Configs</small></a><a href="#saved" data-page="saved">▣<small>Saved</small></a><a href="#inbox" data-page="inbox">♧<small>Inbox</small><b id="inbox-badge" class="nav-badge hidden">0</b></a><a href="#profile" data-page="profile">♙<small>Profile</small></a></nav>
 <footer>© <span id="year"></span> NARU VPN FILE HUB · HUB • NETWORK · Share responsibly.</footer>
 
 <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitle"><div class="modal config-modal"><div class="modal-top"><div><div class="app-eyebrow">CONFIGURATION DETAILS</div><h2 id="configModalTitle">VPN configuration</h2></div><button class="close" id="closeConfigModal" aria-label="Close">×</button></div><div id="configModalMeta" class="config-modal-meta"></div><p id="configModalDescription" class="muted">Community-shared configuration file.</p><button class="primary" id="configModalDownload" type="button">Download configuration</button><p class="modal-note">Downloads require a signed-in account. Only download files you trust.</p></div></div>
@@ -366,33 +363,19 @@ footer{padding-bottom:100px}
   }
   #signin-page .modal { margin: 0 auto; }
   .menu-item.active { outline: 1px solid #ef263855; }
+.page-link{display:block;text-align:left;color:#e7f4ff;text-decoration:none;cursor:pointer}.page-link:hover{border-color:#08a9ed;background:#10243b}#monitoring .warning{line-height:1.5}.section.active-page{min-height:65vh}
 </style>
 
 <script id="naru-page-navigation">
 (()=>{
- const pageMap={files:'files',saved:'saved',notifications:'notifications',profile:'profile',upload:'upload',signin:'signin',admin:'admin-page'};
- const sections=['files','saved','notifications','profile','upload','admin-page'];
- const signInPage=document.getElementById('signin-page');
- function showPage(name){
-   const target=pageMap[name]||'files';
-   sections.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('active-page',id===target);});
-   if(signInPage)signInPage.classList.toggle('active-page',target==='signin');
-   document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===(target==='files'?'#files':target==='saved'?'#saved':target==='notifications'?'#notifications':target==='profile'?'#profile':'')));
-   window.scrollTo({top:0,behavior:'smooth'});
-   if(target==='signin'){const m=document.getElementById('accountModal');if(m)m.classList.add('show');}
-   if(target==='upload'&&!window.naruSupabase){location.hash='#files';}
-   if(target==='saved')document.dispatchEvent(new CustomEvent('naru:saved-open'));
- }
- document.querySelectorAll('.bottom-nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);showPage(id);history.replaceState(null,'','#'+id);}));
- document.querySelectorAll('a[href="#upload"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage('upload');history.replaceState(null,'','#upload');}));
- document.querySelectorAll('a[href="#files"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage('files');history.replaceState(null,'','#files');}));
+ const sections=['files','saved','search','inbox','notifications','profile','upload','admin-page','countries','applications','downloads','monitoring','wallet','creator','settings','groups','channels','community','marketplace','billboard'];
+ const bottomFor={files:'files',saved:'saved',inbox:'inbox',notifications:'inbox',profile:'profile'};
+ function showPage(name){const target=sections.includes(name)?name:'files';sections.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('active-page',id===target);});document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===bottomFor[target]));window.scrollTo({top:0,behavior:'smooth'});if(target==='signin')document.getElementById('accountModal')?.classList.add('show');if(target==='saved')document.dispatchEvent(new CustomEvent('naru:saved-open'));if(target==='downloads')document.dispatchEvent(new CustomEvent('naru:downloads-open'));if(target==='monitoring')document.dispatchEvent(new CustomEvent('naru:monitoring-open'));}
+ function go(name){showPage(name);history.replaceState(null,'','#'+name);}
+ document.querySelectorAll('.bottom-nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.page||a.getAttribute('href').slice(1));}));
+ document.addEventListener('click',e=>{const el=e.target.closest('[data-go],a[href^="#"]');if(!el)return;const name=el.dataset.go||el.getAttribute('href').slice(1);if(!sections.includes(name))return;e.preventDefault();if(el.dataset.country&&document.getElementById('country-filter')){document.getElementById('country-filter').value=el.dataset.country;document.getElementById('country-filter').dispatchEvent(new Event('change'));}if(el.dataset.app&&document.getElementById('app-filter')){document.getElementById('app-filter').value=el.dataset.app;document.getElementById('app-filter').dispatchEvent(new Event('change'));}go(name);});
  window.addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
- const hero=document.querySelector('#home > .hero');if(hero)hero.remove();
- const stats=document.querySelector('#home > .stats');if(stats)stats.remove();
- document.querySelectorAll('#home > .section').forEach(el=>{if(!sections.includes(el.id)&&el.id!=='signin-page')el.remove();});
- const signin=document.createElement('section');signin.id='signin-page';signin.className='section';signin.innerHTML='<div class="panel"><h2>Sign in or create an account</h2><p class="muted">Sign in to download configurations and use creator tools.</p></div>';
- document.getElementById('home').appendChild(signin);
- showPage(location.hash.slice(1)||'files');
+ document.querySelector('#home > .hero')?.remove();document.querySelector('#home > .stats')?.remove();showPage(location.hash.slice(1)||'files');
 })();
 </script>
 
