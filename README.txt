@@ -1,33 +1,21 @@
-NARU VPN FILE HUB — PAGE NAVIGATION + AUTH FIX
+NARU VPN FILE HUB — VIDEO-STYLE CORRECTION
 
-Included:
-- Separate Configs, Saved, Inbox and Profile pages using the fixed bottom navigation.
-- No side menu or drawer.
-- Fixed fatal JavaScript startup guard: the redesigned HTML has no legacy login-form element.
-- Guarded optional administrator sign-in controls so they cannot crash member authentication.
-- Shared Supabase client/session handling for sign-in, sign-up, profile and gated downloads.
-- Clear sign-in errors, loading states, email-confirmation guidance and password-reset request.
-- Header reflects whether a user is signed in.
-- Existing country/app/network filters, bookmarks, download history and notification page retained.
+WHAT CHANGED
+- Updated the compact shield-style VPN Configs header and navy/cyan visual theme.
+- Updated configuration cards to show country flags, creator/network details, app/country tags, view/download counts, Save, and Get actions.
+- Kept the fixed four-tab navigation: Configs, Saved, Inbox, Profile.
+- Added compatibility fallback for older Supabase tables that use file_path instead of storage_path.
+- Preserved the Supabase sign-in flow and existing database migration.
 
-INSTALL:
-1. Back up the GitHub repository.
+PUBLISH
+1. Open your GitHub repository: https://github.com/kuraichironaruhigure-bit/Naru-higure-tech-vpnfiles-
 2. Replace index.html and app.js with the files in this ZIP.
-3. Keep existing manifest, icons, service worker and other assets.
-4. Commit to GitHub Pages and wait for deployment.
+3. Keep supabase-update.sql for reference; do not rerun it if you already ran it successfully.
+4. Commit the changes and wait for GitHub Pages to publish.
+5. Open https://kuraichironaruhigure-bit.github.io/Naru-higure-tech-vpnfiles-/ and refresh.
 
-SUPABASE AUTH SETTINGS:
-1. Open Authentication > URL Configuration in the existing Supabase project.
-2. Set Site URL to:
-   https://kuraichironaruhigure-bit.github.io
-3. Add this Redirect URL:
-   https://kuraichironaruhigure-bit.github.io/Naru-higure-tech-vpnfiles-/*
-4. In Authentication > Providers > Email, enable Email if you want email/password accounts.
-5. If Confirm email is enabled, users must click the confirmation email before signing in.
-6. Test by creating a new account with an email you control, confirm it if prompted, then sign in.
-
-IMPORTANT:
-- No one can guarantee a live login without testing against the actual Supabase project's Auth settings and a real account.
-- This package has been statically checked; it has not been deployed or live-authenticated.
-- Never put a Supabase service-role key in the website. The public publishable key is intended for browser use.
-- The uploaded screen recording shows the website interface, not a verified HA Tunnel connection. No fake VPN-connected advertisement video is included. Supply an actual HA Tunnel screen recording to use as that ad.
+IMPORTANT
+- This ZIP has been syntax-checked locally, but it has not been deployed or live-tested against your Supabase project.
+- The PTS chip is a label only; points/rewards are not enabled by this migration.
+- Configuration cards appear only when approved records exist and the Supabase query succeeds.
+- If files still show a database error, send the exact error text or screenshot. Do not share a Supabase service-role key.

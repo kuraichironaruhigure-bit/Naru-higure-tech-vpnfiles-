@@ -87,19 +87,22 @@
   async function loadApprovedFiles() {
     const box = $('file-list');
     box.innerHTML = '<p class="muted">Loading approved files…</p>';
-    let query = db.from('vpn_submissions')
+    let result = await db.from('vpn_submissions')
       .select('id,title,uploader,file_name,file_size,storage_path,country,vpn_app,network,view_count,download_count,created_at')
       .eq('status', 'approved').order('created_at', { ascending: false });
-    if (selectedCountry !== 'All countries') query = query.eq('country', selectedCountry);
-    let result = await query;
-    // Graceful fallback for an older table that has not received the country column yet.
-    if (result.error && /country/i.test(result.error.message)) {
-      let fallback = db.from('vpn_submissions')
-        .select('id,title,uploader,file_name,file_size,storage_path,view_count,download_count,created_at')
+    // Older NARU versions used file_path instead of storage_path.
+    if (result.error && /storage_path/i.test(result.error.message)) {
+      result = await db.from('vpn_submissions')
+        .select('id,title,uploader,file_name,file_size,file_path,country,vpn_app,network,view_count,download_count,created_at')
         .eq('status', 'approved').order('created_at', { ascending: false });
-      result = await fallback;
+    }
+    // Graceful fallback when the optional country/app/network columns are not installed.
+    if (result.error && /country|vpn_app|network/i.test(result.error.message)) {
+      result = await db.from('vpn_submissions')
+        .select('id,title,uploader,file_name,file_size,storage_path,file_path,view_count,download_count,created_at')
+        .eq('status', 'approved').order('created_at', { ascending: false });
       if (selectedCountry !== 'All countries') {
-        box.innerHTML = '<p class="muted">Country filtering needs the country-column SQL update. Run the supplied country update in Supabase first.</p>';
+        box.innerHTML = '<p class="muted">Run the supplied Supabase update to enable country filtering.</p>';
         return;
       }
     }
@@ -130,37 +133,29 @@
       box.innerHTML = '<p class="muted">No approved files found for this country.</p>';
       return;
     }
+    const flagFor = country => ({Zimbabwe:'🇿🇼','South Africa':'🇿🇦',Zambia:'🇿🇲',Botswana:'🇧🇼',Malawi:'🇲🇼',Mozambique:'🇲🇿',Kenya:'🇰🇪',Nigeria:'🇳🇬',Ghana:'🇬🇭',India:'🇮🇳',Singapore:'🇸🇬',Germany:'🇩🇪',France:'🇫🇷',Canada:'🇨🇦','United States':'🇺🇸','United Kingdom':'🇬🇧'})[country] || '🌐';
     for (const file of files) {
-      const row = document.createElement('div');
-      row.className = 'config-card';
-      const info = document.createElement('div');
-      const title = document.createElement('b');
-      title.textContent = file.title || file.file_name || 'VPN file';
-      const detail = document.createElement('small');
-      detail.className = 'config-detail';
-      detail.textContent = `${file.file_name || 'File'} · ${file.uploader || 'Community member'} · ${Number(file.view_count || 0)} views`;
+      const row = document.createElement('article'); row.className = 'config-card';
+      const info = document.createElement('div'); info.className = 'config-card-info';
+      const title = document.createElement('b'); title.className = 'config-card-title';
+      title.textContent = `${flagFor(file.country || 'Zimbabwe')}  ${file.title || file.file_name || 'VPN file'}`;
+      const detail = document.createElement('small'); detail.className = 'config-detail';
+      detail.textContent = `@${file.uploader || 'Community member'}  ·  ${(file.network || 'Other').toUpperCase()}`;
       const chips = document.createElement('div'); chips.className = 'config-meta';
-      for (const value of [file.country || 'Zimbabwe', file.vpn_app || 'Other app', file.network || 'All networks']) { const chip=document.createElement('span'); chip.className='config-chip'; chip.textContent=value; chips.append(chip); }
-      info.append(title, chips, detail);
-      const actions = document.createElement('div');
-      actions.className = 'file-actions';
-      const details = document.createElement('button');
-      details.type = 'button';
-      details.className = 'outline';
-      details.textContent = 'Details';
-      details.addEventListener('click', () => openConfigDetails(file));
-      const save = document.createElement('button');
-      save.type = 'button'; save.className = 'outline'; save.textContent = savedIds.has(String(file.id)) ? '★ Saved' : '☆ Save';
-      save.addEventListener('click', () => { const id=String(file.id); if(savedIds.has(id)) savedIds.delete(id); else savedIds.add(id); saveBookmarks(); save.textContent=savedIds.has(id)?'★ Saved':'☆ Save'; renderSavedFiles(); });
-      const download = document.createElement('button');
-      download.type = 'button';
-      download.className = 'primary';
-      download.textContent = 'Download';
-      download.addEventListener('click', () => downloadFile(file));
-      actions.append(details, save, download);
-      row.append(info, actions);
-      box.append(row);
-      void recordAutomaticView(file, detail);
+      for (const value of [file.vpn_app || 'Other app', (file.country || 'Zimbabwe').toUpperCase()]) {
+        const chip=document.createElement('span'); chip.className='config-chip'; chip.textContent=value; chips.append(chip);
+      }
+      const stats = document.createElement('div'); stats.className = 'config-card-stats';
+      const downloads = document.createElement('span'); downloads.textContent = `⇩ ${Number(file.download_count || 0)}`;
+      const views = document.createElement('span'); views.textContent = `◉ ${Number(file.view_count || 0)}`;
+      stats.append(downloads, views); info.append(title, detail, chips, stats);
+      const actions = document.createElement('div'); actions.className = 'file-actions';
+      const save = document.createElement('button'); save.type='button'; save.className='outline save-config';
+      save.textContent=savedIds.has(String(file.id))?'▣':'♧'; save.setAttribute('aria-label','Save configuration');
+      save.addEventListener('click',()=>{const id=String(file.id);if(savedIds.has(id))savedIds.delete(id);else savedIds.add(id);saveBookmarks();save.textContent=savedIds.has(id)?'▣':'♧';renderSavedFiles();});
+      const get = document.createElement('button'); get.type='button'; get.className='primary'; get.textContent='Get';
+      get.addEventListener('click',()=>openConfigDetails(file)); actions.append(save,get);
+      row.append(info,actions); box.append(row); void recordAutomaticView(file, detail);
     }
   }
 

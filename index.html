@@ -100,11 +100,28 @@ body{background:#03091c;color:#f2f6ff;padding-bottom:95px}body:before{display:no
 .inbox-filters{display:flex;gap:8px;overflow:auto;padding:12px 0 20px}.inbox-filters button{white-space:nowrap}.notification-list{display:grid;gap:12px}.notification-item{border-color:#263750}.notification-item.unread{border-color:#0d9cd9}.saved-tabs{display:flex;gap:8px;padding:10px 0 16px}.saved-tabs button{flex:1}.wallet-card{margin:18px 0;padding:18px;background:#0b1428;border:1px solid #283750;border-radius:20px}.wallet-title{color:#e2b94c;font-size:12px;font-weight:900;letter-spacing:1.5px}.wallet-card strong,.wallet-card small{display:block;margin-top:8px}.wallet-card small{color:#8291a8}.creator-link{display:block;background:#111d31;border:1px solid #293b58;border-radius:18px;padding:17px;color:#b4c8ff;font-weight:900;margin:14px 0}.creator-link small{display:block;color:#8394ad;font-weight:500;margin-top:5px}.section h2{font-size:23px}.modal{background:#101a2d;border-color:#34435a}.modal-backdrop{z-index:60}
 footer{padding-bottom:100px}
 @media(min-width:760px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,90vw);border-radius:20px 20px 0 0}.wrap{padding:0 20px}}
+
+/* Match the supplied VPN Configs reference: compact shield header and stacked feed cards. */
+.points-chip{font-size:11px;font-weight:900;color:#f3c45d;background:#211b24;border:1px solid #5a4a37;border-radius:20px;padding:8px 11px;white-space:nowrap}
+.brand-mark{font-size:22px;border-radius:14px;background:linear-gradient(145deg,#15304a,#07182c);border:1px solid #2a9bd0;color:#dff6ff}
+.brand-name{font-size:18px;letter-spacing:-.3px}.brand-sub{display:none}
+.topbar{height:76px;border-radius:0 0 20px 20px;padding:0 16px}
+.config-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:0;padding:19px 16px;border-radius:22px;background:linear-gradient(145deg,#101b30,#0c1629);border:1px solid #718097;box-shadow:none;gap:12px}
+.config-card-info{min-width:0}.config-card-title{display:block;font-size:15px!important;line-height:1.35;color:#edf4ff;overflow-wrap:anywhere}
+.config-detail{display:block;margin-top:5px;color:#8b9ab2;font-size:11px}
+.config-meta{margin:9px 0 6px}.config-chip{font-size:9px;letter-spacing:.5px;background:#182941;border:1px solid #30445f;color:#b8c9df;padding:5px 8px}
+.config-card-stats{display:flex;gap:18px;align-items:center;color:#aab8cb;font-size:12px;margin-top:15px}.config-card-stats span:first-child{color:#20c9b2}.config-card-stats span:nth-child(2){color:#f4b83d}
+.config-card .file-actions{display:flex;align-items:center;gap:8px}.config-card .file-actions button{min-width:0;padding:9px 13px;font-size:11px;border-radius:11px}.config-card .save-config{min-width:38px!important;padding:8px!important;font-size:16px!important}.config-card .primary{background:#101c31;color:#dce9fb;border:1px solid #253954;box-shadow:none}
+.app-library-head{align-items:center}.app-library-head h1{font-size:23px;letter-spacing:-.4px}.app-eyebrow{display:none}
+.library-stats{background:transparent;border:0;padding:7px 2px 12px}.library-search{border-radius:18px}
+.bottom-nav{min-height:78px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border:1px solid #6b7890;border-bottom:0;border-radius:22px 22px 0 0}
+.bottom-nav a{min-width:23%;font-size:24px}.bottom-nav small{font-size:11px}
+@media(max-width:560px){.config-card{grid-template-columns:minmax(0,1fr) auto;padding:16px 13px}.config-card .file-actions{flex-direction:column}.config-card .file-actions button{width:42px}.config-card .file-actions .primary{width:54px}.config-card-stats{gap:14px}.brand-name{font-size:16px}.header-actions{gap:5px}.header-chip,.live-chip,.points-chip{padding:7px 8px;font-size:9px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#home" aria-label="Naru Higure File Hub home"><span class="brand-mark">NH</span><span><span class="brand-name">VPN <em>CONFIGS</em></span><span class="brand-sub">NARU HIGURE FILE HUB</span></span></a>
+  <a class="brand" href="#home" aria-label="Naru Higure File Hub home"><span class="brand-mark" aria-hidden="true">🛡️</span><span><span class="brand-name">VPN <em>CONFIGS</em></span><span class="brand-sub">NARU HIGURE FILE HUB</span></span></a>
   <div class="header-actions">
     <span class="header-chip" id="header-auth-state">USER</span><span class="live-chip"><i></i> Live</span><button class="primary signin" id="openSignin" type="button">Sign in</button>
   </div>
